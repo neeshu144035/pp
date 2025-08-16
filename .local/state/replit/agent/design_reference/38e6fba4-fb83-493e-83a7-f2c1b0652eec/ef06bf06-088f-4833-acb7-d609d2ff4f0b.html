@@ -1,0 +1,1147 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maneesh V - AI Automation Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion@11.0.0/dist/framer-motion.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'space-dark': '#0B1426',
+                        'space-blue': '#1E3A8A',
+                        'cosmic-blue': '#3B82F6',
+                        'accent-cyan': '#06B6D4',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'twinkle': 'twinkle 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        twinkle: {
+                            '0%': { opacity: '0.3' },
+                            '100%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0B1426 0%, #1E3A8A 50%, #0B1426 100%);
+            min-height: 100vh;
+        }
+
+        .star-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #3B82F6, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: rgba(59, 130, 246, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .modal-backdrop {
+            backdrop-filter: blur(8px);
+        }
+
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="scroll-smooth">
+    <!-- Star Field Background -->
+    <div class="star-field" id="starField"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="glass-card rounded-full px-8 py-3">
+                <div class="flex items-center justify-between">
+                    <div class="text-white font-bold text-xl">
+                        <span class="gradient-text">Maneesh V</span>
+                    </div>
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#home" class="text-white hover:text-accent-cyan transition-colors duration-300">Home</a>
+                        <a href="#about" class="text-white hover:text-accent-cyan transition-colors duration-300">About</a>
+                        <a href="#experience" class="text-white hover:text-accent-cyan transition-colors duration-300">Experience</a>
+                        <a href="#skills" class="text-white hover:text-accent-cyan transition-colors duration-300">Skills</a>
+                        <a href="#services" class="text-white hover:text-accent-cyan transition-colors duration-300">Services</a>
+                        <a href="#portfolio" class="text-white hover:text-accent-cyan transition-colors duration-300">Portfolio</a>
+                        <a href="#contact" class="text-white hover:text-accent-cyan transition-colors duration-300">Contact</a>
+                    </div>
+                    <button class="md:hidden text-white" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 bg-space-dark bg-opacity-95 z-40 hidden" id="mobileMenu">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <a href="#home" class="text-white text-xl hover:text-accent-cyan transition-colors duration-300 mobile-menu-link">Home</a>
+            <a href="#about" class="text-white text-xl hover:text-accent-cyan transition-colors duration-300 mobile-menu-link">About</a>
+            <a href="#experience" class="text-white text-xl hover:text-accent-cyan transition-colors duration-300 mobile-menu-link">Experience</a>
+            <a href="#skills" class="text-white text-xl hover:text-accent-cyan transition-colors duration-300 mobile-menu-link">Skills</a>
+            <a href="#services" class="text-white text-xl hover:text-accent-cyan transition-colors duration-300 mobile-menu-link">Services</a>
+            <a href="#portfolio" class="text-white text-xl hover:text-accent-cyan transition-colors duration-300 mobile-menu-link">Portfolio</a>
+            <a href="#contact" class="text-white text-xl hover:text-accent-cyan transition-colors duration-300 mobile-menu-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative z-10 pt-20">
+        <div class="container mx-auto px-6 text-center">
+            <!-- Floating profile image with enhanced space background -->
+            <div class="relative mb-8">
+                <!-- Space exploration themed background with distant planets -->
+                <div class="absolute -inset-20 bg-gradient-radial from-cosmic-blue/20 via-space-blue/10 to-transparent rounded-full animate-pulse-slow"></div>
+                <div class="relative w-48 h-48 mx-auto floating-element">
+                    <div class="w-full h-full rounded-full overflow-hidden border-4 border-cosmic-blue shadow-2xl shadow-cosmic-blue/30">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlAMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAAEAAIDBQYBB//EADgQAAIBAwMCBQMBBgYCAwAAAAECAwAEEQUSITFBBhMiUWEUcYEykQcjQlKhwTLR4fDxFZIkNHL/xAAYAQADAQEAAAAAAAAAAAAAAAABAgMABP/EACERAQEAAgIDAAIDAAAAAAAAAAEAAgMREiExQVEiMhNCYf/aAAwDAQACEQMRAD8A6mTVIoNM2IEDuwQdACa2Gn2jx23pCMkBxkGU2dKkvLdZM45IFSgmtdjJrJgx9B9Ac9aBvLRZomV1AwahWb1rVtdnF5oU/wBHLxJGmOlZD3nDhsGKiUzxBl6g1sUmI4eM5riRFYOGGSOlfKGaOaFUZbhhpgMOT9VY5FAyOyOwIxzSqK/tVVrQMR3/AEqKbL4GWx26Vy0uSYIIjy0GwRSfpLrIpVjTGMYUhNpJOfXE6WZSsb25wJrfaWaNlGAAE4PGRXSI24KI4kx0qVJyZfp3+8lj5aSNs5Ix+aJDpB7qoNyL3wRa2k1vE9+3/s3sW2T04RIpbTJI34ztGMF8lRhd3J6g4pdN06JpILhL6N4rpXEJtNuNyOUOMgZHP3pL5oKu6I2XeU+CcN9vr0aDBKoZkxCa5Cg1TTpEtYJYHlJX6e6gNhgw4IjVp5MLk9qNsLQSaJbtI9sG1H6wMiuRbQiWa1s4maMSp5l3YgEpNXEqKg8qFJzv9TWfTbWWCSL6ZLCCJGSdbu1+lCCASRAuZJkUFVCMmD7dqQhsE8U3Ul3s8O6lNFYXjTNaDm1c+lTlzc9EglKlJ+6rGRgGWLr7E0DpNhDGbNJlWNJLWG8ikEi9zHyDwDVJeNbJIvpGCQYNqnmlI2FUnSI4JMgtBLHKzYHfNR3CQww3PlLb3FvYKyYt5BEVGSp7V2aS4ksIQZtw+n1AYB6FaUtTWJ4/9RO8Y7FYRHLGiQJK8cUSlmjgkjlD5iG5ZY0OXLBuMn3q3uNR04aDcx/8As2O8E9t5yOFG1uMD5zVr4N8RR2+jCIXxWWGWOMBnVZpjcKG8hZMZZkKtgnI5HSmXOj3WqaHcSWVnPfSPLJGEJJM8qvywWKPczMjHBz2p3p5Tm9Sj9s5HqmrXmmXBj1PRkWZrewNrC5TdIrMYFdx6WBI6c8dqsR4y1uzh1CKOBhqNhZPfRWhQqCiXKWd3EaOVOCSOKW2+kRrNrO3Y29u8Z1XTxZSBbgG1U3AiSKMhBKiSc+oYHNLS4mfT7fTrLyLHT/3a3lxb3k8gvFSQGK3eGUPkkqWJ5zjNGVRGddXZd12O/u3Vv2CeNoNS0jUNOKNEfqJr1b6MR+oNcRLAR2A4nY5H6h0q68Ea9ca6mowNMtxfRalcx29zKMSL5KPjzAPT5SkdOc1lptFvLO7lTUvJ1CLVYfq0v5rjzowt2sZi2lGbkBUbcex4rSTaWsmhWCRzRW+nw/Vg6bE9tNNI5hMitGJR6Zt2CoOTzjqUdH9NsYUyXWi6p9SNKtVWaVJpCvOT9Pc4JVhkErgV6xoWj2mmabbrGm2VJJWkmYYZpJXLu3xkkkVjvEUOvWKadZ29tHqT6TazeXCsmxZ3MqyHLAFfSAhHQ5yedpcaXFJfz3MrrbXUseyyYrv87GNu3nnvgYxTL2Lx1v7VdW26jcPba5aajCEb6bTINOlnVWb1S3DSwZIA6HeTVhNdG4jlthJtLuokLfqP1CoxVu2QDwTnqMGmWYCaJJaswCrfPbrgEAKY2GSeefUu7n86hRlTUTEHOZhkDqMD1fOOlc8/2m/oXUJjyYYTsX0gnHrGSC/uMZx7gUIkbJdJaNMZZJUfYdvQM6Ddn2G6uS7pZI4ydoHcevgkDnP9a9Isf2e6xf6VbbIhJaXNpPLbJMxZwjpjOAOWGCMY4IrpwTZ2ZFXZ6UcmBjjJb3LFkxtO4A7t2fzWq8K+E2ub3XHvFJa2X91cXpOAxdtsZZe/pxhR9BnvW48P3o8P6hpOg3i2zWEtu6+VKqtbqVaNo/LdWHI65BOB07VoY4JbzV4LjTrdEW2WQs9y2I1yvy5z8e3v1rXNbbI8SltZNJttEvdJu7W4vp3ube6Bd5JJWaeFWZyzEnIzyRz2rPJ4c1mXVrqTTZINPW4vWurOygQqj2Ww+eqRfpG8jYOOPt1rnisQSaxPFNeyS3n7vyi0TRyxJ6cCFZWOWI5yafcajc+I7nStMsrP6ltOkmeUiZYYc3CBGOz9W3B44OR8fCr1xmJ0PptdJsrnW3v7y/tNQvp4Vd5rmVppYzJGXjhYLhshsq20EKcc8dW10t1Zs9xZrJqGkO7yxm3EKR3JXDI8+yJeWGfxgY6V5Rdapq2tWTXtrLaXFszgPHaxlV2DjaqjjHbArtteGz1jUhI13p8U0TKhiQqzFwDjCLn1HrnqOg64Y36t8nHaU6Y8TaJf29/LbvNaX2oG8kWG5VrgZsrW3tVjOzAAZOWJB54xit1onhqLSLGKzmZLldOgis7q6RQXlYApEDkZyxOPgH2rnhubVdK1a7065h0qzga3s5BJcW+1Fdo2+oD7VxnHbke57VZGLWHvJr6W5ms3kj8pWsbdWKMejK7bsgnvjPPWt1e/wC/sQJ4T8f6T4X0/Ur2aO5uL5byS3hhtY9zTOmVAGR6enOSMDqeKF8a/tLsJ7KRNJnkkjkaKK3OjXl5+6iiCpIy2kX8PJAU5JOMc9PGPEFjqTaZ4Vvb1NrX+tXMr7ZvO82SOzFqxkZn3H9RJHAJJJJOa+sdVg1e8l8qCzjvJrWWKOKeVQzeTF6j64+GHyR0681nm7EcF8bNNZ6tFfeZDFNdWSvKJHiYO+9C0fKkggg7sHBru3U7mW3tb5lSfYJXt3VlSJlYRn11qhutT0+08Vac09pYzrNpN7HZqFCqkb3kIl+xzgjsQPjNbPxlFeaNdyWl5dW95HqmnRRXAjmR0yZImOw/qKn1DnPWo3KJqkOk4bv6z7OYrGz9OM9OlbDwF8NrWYRLKYIr+zMEYeK0jKLGCqjYfYHBNZjxFoOpaDp+kzX9ra3n16zhYrm4jQIqsYg3qYZO4gYx70i5k1G3m+qkgtntJ3mjktGKvJLKFJLYb+FR2HQ8Hhb0/wAY6VcaXfaNcSWZS4W4a2vI3RgzsVBBBIyOTxjt24pxDZ3VnpdpfWqRvJFNHI8e5RsJ5BzkZHNdnuY7W0+ovJPs6FYlVSzszcAAYBJPtVF4g0RNQ8N6nqtraSWd1B+/aR1YLKqgmLDEg5UjjGRye9Z10ej4v5HWvf2N6S2laRp9xf2V3dafd3t43oTe8J8zchLFhtXqPYH3FaXw7oSQeI9T1KJrWNrCzhtQf8SzCJsyp+pQASB1GBnkV578C6lr2lp4wTU4ba3k1eDWbiBJYxmOJrmNWTHbDKCVzgkZPIrQaO3imO2+lt/DlzLLqXlCytL2ymuJrqFjvjjeVPTlvtnjkda3z+/8nV5r+6xfh/QNWh0vWTNHIt9c2E1pbLd5miB8tyRGc8kBQPbBFUOl6ddWX7pYUu7u3sLs3FlaWsbJPMkqCTNw4wNwPJzyfitLdXDaJ4Y+ulaC01jXrC5s/MuE3OzSrJuY/pLHA9gBVXZ3VvqXjHSNS1K/hg01LG5j1Szm9KwM4DxRhuxkfr8AGlzNvFd9OsLbfrWdm1nHHbX3nxwq1naXdnBMGMYWVZVkKtnAJGMcdq0UekxtZpuaCJfs6Lz2POKqbeKW8vdV1rTpLaE+Ja0bpdLDKpWJ4pzF5WdpBGDuGR6uu7jpWymt95bYyqH4YE4x8VzZTJe2vtdGNOxWL4PiuU7OlJtNbmBDbx1NeJf2xyyLPKZoVPKPd2aTDJxyy/yj7fOa5+0y71HSdcSLw3K6zKvn3Ev8LKWxH969v0X9pej2P8Aw9o0c1w8qY3XhCKcY+5+e1Y+6UjN2IjxO28fWWk6Y3iu9s7O8s9L0l9R2XLujXQjKoAYvckdKJ8I6DaaXo97p66RdTRLqjzK0+qSvBJqcCuQqvHxjdnOASB9K9J/Z5qkUur6OXhtdSe80OeMwzKrhbRdPQ9kOBtC8nABPBzXc3h7WdJ1TVr3T7m/1FNRsLm0iGqJGtrcfWzBj/JwMseeOp6n1CIlvTGPCupeHrOFbW5s4b8eSf3NvL5YaGPbnZInUHPBxjPQV4RfvLputXJhWWVXvntRYx75JhaNGrRlhuyV47YHBGMBtrXw3qGpXMkkcfmO1xFMYmXK7VEhKHJGQcD8V4H/APGXN1feINNlgV7PVEa2a1F0fJeFZ2jBLdMnPJGBlvYCueZsmu1t5rEdw5oOiSbXvHAz0GBXqMuqrH4P8T6T4fuUng1ZYdOjgQq6QWnmJ5rKhJDMY9wx0B5GKwPhtdGbXdATxX9PcaMtxLKJbfJ3rINjBVJGXBDEEdDnuBXt3jTwFN4P8S2SaXZqEigvJpILfAVV9TKHUdc7RnI5I5IqLdx8i/x+q3V/2c2f7Op/Fd94Ou5Ic5XUpF3xltoUKHAOdwHTqM+1eO39hNYzSw3CbHjZkbByOCR/es/sj0iwW30K+8Q2DagLLxBZsXu3jb6a3Z8naqvxtjGD75yenFeqeF/C9po3ijX7u61CCY6lO/0sTXADRK5nkbADdWUn9zXpvGfTnvl9sSUkLYA2n8V2tVfaN4B0LQvD2o3sdpFcwXF3c3EkV0SxUySFvMZ/cDJz7VnbHwf4dtLVANPmEUojMPm3EjvECB+j1dB7e3W8OQvGXhcO8Uosbr9XlxJc3U7BT15JY9sEn3rf/szgvoNZ8W2dpr8t8+m/UzWcCzYiYTNG20E+oZODzjoK8yTwlDY6JbXN5fXc95crFJqiwPHDZG4Ks23ysrjcoLNuBPPtz6H+zOwvrzxpoLWFpeXq2t5HfamlgwvdOgdQVimkjJzhPc9QBim+4xPTzuLUJrmy1CxuWJkS/VgJZCWMV1K7BsnoTnHHYV7l+xSz+gs9Vsbe/SZLdLC1e3KYCeXJJHMxUAYHpUcDjcv82YXwxoVlJd6r4a1Lw/o4tdZhlgWG6VEFzJEwYBSrAMrEfIU4GRgddrRh9ZPBp+jy3mLnUbiKJ45JCIzDboHdCDnHI4PXdz6Yb1zw+fE3i7VdYu9Jm1iKPS/DSadbWzEJMhlYTEgg+lQvpPHPY1Z+L9Vs9J+kMT3OoWJxF9SqJLMqDAzOWOPTwOGAYZAIwRXMk0vSLTQ7d7fSLdL68jM1xbfSR/vBESWxOFLKvP6s8nAwK5rtj4mu4bG+8OL9VqF9ZEaLaFjNNvdQj5Rb1uZHChjnGOakXPcKHUf2d3V/4b1zww96sN5d3JeSNE3xsqHAB+RkGo9A/ZlBp+v67Y6fHdaLDba09tbQSyGYKYYFWPKE5VyqgEDGfnNbC4+l8cWF1qmg3l6+qz6pFaabDFfROCrMsTOQSfcL3HSiJ/2e65p8thpE1hp2qanZ3TyLdWl55kNrGdoXZsYdxtXktxuB4xwbW+7D09X0nQNO0jbLoWn2ul+awYvHFsjJGeSo4PHZj/cVrxVLc6JfRaxbeJNE0u8tLuH1X1qpWK4iVwAcAZBdWxyOhx1q8Rg/Iq6ot29SqPz7UqfT6qh+3+DYZo0vW8RWunRQxSXjR3n7uRJTIBGNyAYMZPIGP0nPfKh64eAr/AFHWtLsfBVjfKl1p9nEtyzsHW3dY8qNpyM52jGT6TXnvgdPFmj+I9QutQt9Qi1PTFKjWLoKWs7V2x5cbZ9MhP6m6jgDtUnhLWfFP7Rdf12y8O30un3n0EN0skjgPFaB3XklQeF4x3ryZfrPLz6LI/qO8J2ngHTvGthqU+oSTXyataz6ZPPjbDaGb0lcYAZhzx1xzxn6TA5G4A8cd6yrfsb8KWWkWekvo5sYrSCC0jjsZGuLB4oYo1LXNs0i+ZExI5JORgZ4NeKJb6HqFrPc2vhfUNMkzOJJNOstKW4y8ZCSF7fZsDrg9c1z4MpfvO1u6m+9Hk8kKqLCEqCqqhPVQAv8AyagzxuZcZUNj2r1rw5/hNrd2jOzGKGCFgSCpSJSjcDkfqUHHTINec28F1JHJPBBJLHCwaVVGQp4yccDnGe3SuXJO7u0v8b9tH4Z1K9022t9M8Q3kgsdLEtxCY7XNxIGPqcKuMM2csRnPf8jeJfGmm6Zquja8q6vJps0zx2+iSNp6mVlQfvyc5Kc+k9c88A1xK6yzLfQFz0jiEn3YDOVXoFGOfvWa1e4tv+IrcJY7dUjt7cOyTmANbxssagRlckYBJz0xzWb4VGz8d6lq114p8MTS6lBqKyaXeypHcSKz2xtpVY7BFwcBR1x70T4N8SePZV0vT7bWYrnT7LT5Yr8WelCDG4kxq7NHneCcEEY5xkAV6XdXGjWmgy2ejRwx6dEW+mhWUxxoFnlDQKcDdAJMhD0yOfbzi71vTbO5+gu5/LJvJ7O8tTEJY5HfYu6N8YyOc+2e2aF3Jc+1k6vM/E/7NdW+n+k8bJPr1y9xayC1vLS0mM7QlGjnMUaFY0yCCVDAKTxV14R8A6J4W1HWb61e/hu9R1CK+u9Pvby68kTpGqBWLEgSAjhiCffIxW01nU7aNXi8JahLqM1lKsZ1bUIj9PqEyoVISRCJCvcZPqz7Vprt7Z0VWkV3YYQM2c+4+1dFZe0pqUcJtfnQra/u/J0zxJ9P9NaQoZLOzn3BgXZcylhjClcDnoSc4qz8PeI7KLUrG28OXV5quh6pCr7F2QwWlzGp2T2xUYyv6l9weOtcBL6dFbRyMW2nt2qw1yztPLt7/S4haXLxbtvy3Y1NrONfSXXHO6bkPHJNPG3hcnqeV47dav7I6hdaPr1jbX7XEi2RufIu5vMdX3Kh2sWBHoZ0yfTkdKyOm6K3iC5hGjJFqOlQtJFLJ+8d8qOASrArnGMHPUZrU/sx8K6pFfJrmvx7Yta1OXULaF/9GjJZYY8E+w5PIBJwOKzZsU86m1HFXWG0jSpLKzTUtP1GbVLFJWaYXVuzPDKp4dWY/qBAAyQBn3raabZaVqDahcaNNcT3WoSCWW8bBe5VQFXKqB6QMAAe1eLyazqGnWc90li9w2rQ/vJo9ojhbIzG53FlOBlSSO+elXnjjxf42nvpNK8Iam7XFlJJb3mo2sMVtc7QeUjXHBx+rHA9gKzz7jrVt4p8N6tqvha0k8P3UFrcWF5PCtrfCMRyxyKO+5iOfVnIJJzjitpZX9kPq9I8OXUyahBaRX2pLOZ75pEHAhJcOmT95BkqGPUVTf8Abn4kt7qCzv7PTHaOKC8mN7dW8d4U9QOzg8Hoe1WfhObw9P4j0vW9I8VT6zDeQrNK0umy2V0F9J3hcqn8I+M8CjjtvFfY+qvM9a0uQwW9syzaQ9/fWt8ZorljPBdRJGybNxK+YdxBQBs5xmr+dNN1fSIdbu7uzfxLHOLbTdKt9oN7OpGQOQpKjDDsMV2SLR5bOJfCaIqavpM6yi3tJCJLS8d2cKGHDhm3e2Sa3t5+0T4NJfS6G9wJIIbO4k0O1T/2u7e02tK4G0RnIYMeGGM9jPWb6b9ZJqMmn2k3hBfEdrr+o6kl3BG1hc2kt6kNshfYFjYkZI7jpxxR/iTSL/xL+xC78RWsM9xceHt8+pJbwOzG3jcOeQvICb8554Fcm8OeB4xqfimy1vwpK+kCIaZBa6T5jQ3VoXXeyhSYssOxz04BrH+GP2j2vg7Q9f0fxjDqeop4j1ZNQlnsNOJlWGZHR4SV5dFaRsgdfgZpXnE8xVpOhfBHhqf9lniTUdG8P6B4xvdUF1DOxl1EzQlQy/uGGdy4K7umCMc8V6hp2p+DJrq0fxF4H8UXdguoXMNutnq6BHcqrZORyWBIJIOBgc4qp8ReAfH3i3V7vX/BPiHwxoehXZuWns7/AEq8kuJm8xzO2YmAx23HA4qwj8MftN0LxBqNjfXnhF7K5tNU+lttP0U6gtmt6v7iWKZHCgBxGSGBGCAe1ZOfGsL6Z88Wut6Ve6gPCmqaNZ/Vn6jUby0Fv5AiVo5Plsgne24dcZHWtX4Z+C+oXHiDXJPF3i34e1jWb7VEVrMXwmaFCiALF6cKoHC7QBSj8Y/tC0rw9qPhDwXd6lFY3mjjw7IjXcCOgTzOPNABZUwMqBxjrmrfTrb9qes+O7fVPEXibwtpuoNf6a8LprHnR3DjSIYkGTjdGhVgfrg5FbdJ8LU3Qm8TfsjXwF4y0rwtqP8AwpFpFhb6Vb6r9P8A8dJfWlzFvMdtkgxGLFmAUMpbPYDJqbVfiJ4cvvg9488T2/xF8L3Vxr1zbm1t9b2wpJYW8txGFCkYGAFB/eAnJ7VRp8TtU8MeBPDOh+BNL8WaheTaT9ePDOj6+9nHDbmOOdGnRJJSsgXgjgE5yDin+D/2aeOdKsNQ8K2XirwZp8F7eNdqLO8hu9TuVgOGt13hFXOc7mAPbOBU63ew/LJr4m07wp4k8Ra3d/8Ah7xF4b03Q5Gj1DSrm9sjr9vHGpZZYJHIR2xje6kjPsay2ue2eO7Nn5UvPvfvW08W/DqbTfEt74U8Fftj8S/EC+0qVzql6ljZyW2nYTjzJ7Qrh2OMbuK6P2feOdCu9H8W6fD4X8Y+IbnRfPJl0TQ9OOqXVjDIMJHD6lDncB6sZPA75IvJP2dWb9a8H6DFiYeKNXhL2rWUdrp8ccULEOzRIGhYYK5lIJ9eOuKJvv2BH4O8YWOjanJ4Lm8LeH7e2kkm1a1kuJZNV8mNxsaK5lKjnPHGDVP4S/a94xvbPSfE/wARvjFpE3hO6kn/AOH9Y8TW3lSn/wB3f2e2PDEH0qyRKD+kFt3LZreePbPQ9J8E+F7jxx8dtA8QeONJ8RGdG1O5WaK23qZCZFRCu3yYgqlm9/vUcWLN7+Uj53pVYjwB4jn8U+EdGudAMcms6lZR3s9jJJ5Ymig1KG4uFB6qQq/PfnHQeGfBdz4L8OWfjG98Jabrq6QWl1+OSCCGTy43ySDIvUggxqVyMY4rRa7oeueGLPT73SPG3iG0ju0iWKKDWbORJHdRgFWtzyD9/vXdA4YJE9HI28cJyOLqNx6pPB5VIYiCe2Mj4YD8cVJ9LbRxfurj0t2Y1yrCyQxUFcjPx0pbVz1q8uvDGnS7RK7jjODz+aJOhxfhzWJdCsrV7eGSN5N3K0VqFj9eGVznrV4LTT4VIKDnNNmh3EFRUzqnFKwcr9PsN0Y7GmT2FvLIZgGOegGcV2ztNwxjNUninXPqrG40az1KfStRhxNGqsb3T3fuhj4lUngd1J4zWfJbqrpwr1vCc12kxYQIaI1vxnDqNh/wFpOn6jJq1zsjEkUaLCBP0DkdDjpjPeuPMVWqOKJvtJvYpltjEzn0cL0q/tTNmhJfLa1niD5K5x9qCvNPuIZGiSNsgkYArcXVxNBbNHLt3cY5rObppgIIJ9mFJ+3vWv1DSYo1N3GRkDAqCx1iGOH6dZFCngU4XqvBuVxX+W9YW/GflQWf04NzJllZfg4wKu/Emy6vklRuG3eG61BdSGLUYCR6cjrRt7BG6ecSCcdK6rBJHJjqCKKt7k29sSwwT0Bx1qjuZGdnByM8fFPSSdlbZgHPUH3rOe3ZGqLXU0igSSbKY+Mj2FW1rGlzFujDMfauC4DWm9IyyZ5b8VPaLNG8wKhWuQcjOOwrO+1o4EsYlCqPVyc96DvGCuQVJBPB61kfEV7JCrGKXdJkgN8Vo9WtTDGHDlDnJY1rhxmWjNdafHqOhahaoI5oLSzgnhxGNu5FwKSrb6TGNNhsLfT7zU4II7G1trNJ4riViw8mJPYdCAB24FLVNdt9FTSr2w1HUzGbiMokKY86KLIDFwfYjJz7imT6npOqaVHqdvq9/E9tp0d/aCCG0vXZTG7tslZgcKBnJGOa3/wAY/Z9FV+I/2M6lqs9hrGnNJ4i0DyINM12bV31Oxl84qxaALbxylcxhWBKNvwvp5FZfxD8HfGkHh3QrjwlqhbVrfU7KKLyblbeIvFbmGXO9Nx8wbcAdOT14z9f+HP2e3+haX4g0TUoNS8M6Tb+LJ7Y3WlXsNnJMcXWdyFYzj1Z9OP3iFRnrXlnifwo+i6JeXlna29zDPqun6dZX+r6WdM8vT9V1dNOnu4Z/W0UhQN6VQKCDzkmrnQjnqPwp/YhqWuw6loFjqGk3l49pLpJvZGSQXtyqEGRYQ3l+Y5ZSSd2Qe2CDmVfg34hk0HT7rxt4c/Zn4bKW+txzza/4Y1mS61yOGJHd1kDTALgHGY3XdxnGK+mfgzoninx7c2Ft4t1rz7nSNP8A3Oj20VvZW2lXCJGEJKfvYbcJlCT+ncCM9KlTwd4X8Z+If7HZ6jZKkF/5VrcedGq2tsI4pSJZlBjjKgAZUPnBzkCtLTgQfJPxGGm+JPEOsaRpGk6FoE+pPbWgVrSGLb9PGrKqKoJ9KhQAAOh7Vz9pXglPKvrzSLW7tYLOQRXl9Y7bj6OY9Gd45GzHJjrtzjsMV9X/t7nvNB8OePfDvgOytbq4vbXVdSvbi/Wew8ySG2ulkcTNBJEqykZVdxC4UAgEmvKdF8PWWjfGrR9A1fULzxFrXinQdWvL+7uGguL2XTLc2b6ksaEKAjHOPbLNg5NcV4ty8j6vLvFvjPTdM0bRdF/4S8ELqusX2oX9x9JdWJGl/SskWGO4uLJe4CTFWBI9JIBrVzaDr2h3F7ceGdU8M+G7bXhfNZ3tgt59Vp91cvIyqtvrKRMwyGXOTngEZBPsGp/CTwR43+HEcXhMzaRpkQsbtFh+oVZrCaB7aIrHKnO0Nnd8KTXnvgTRfEPgL9lN74k0rWtK8IzXevXunG1srKVrj6eF18pZEOFjJO4/irnx5dtzpWvxG7fBr4f+DPEEmq2+hWVrqFhY2eo+L/FNrKl3qEd9FKgNrbTsimJYyu5VVuUzwKFup/jnZ6TP8QdLutD0fUVv/wCy08K/8VC8KNg+ePJ8xCHGVH6vfbg1v/A/wm8HeAJ9U8caJ9RqOu6jrGmajqLaZpbXX0Iubcx+fKdpZQoGcnaSep6VF8evhV4a+AXxYfwx4L1bWdR026srrXZoNMvYvqLGGJ4pRBq8GfOVJGxnhScBQM9RgpGHGTH8X3Vx8Uf2Sw+EbmN9XvZ18LJ4ZZmW3jvzDJNPKLdwJCN3lt6c9M565zd+Btd8T/FGbxZ4Z8TeFrg+F4NF1Tz9UM5sp2jRjJaXFoUj2jfgPvDjkq3OMX7//AGNaB8P/AB5bxeGNe8VeKFvrWx16NLpHRYLAOgmWMyZCtHxvG7jgjHJB+zVJFzjNPovp6uc/tL1T4M+C/jz+0rwvrV9p3w1h1R9Bv4dL0vV2l068tJYtRjk8xZrgxlFBXgk++OMiu/sd+MGmeO/Deo6l8RdT0LUNE1vTLOyF/q0N7HZDG4xz3EjIzrICp5BwCeeOgK/sEfG73Mdp8J/FNrqltZCLw3f6xbXGg6lHfhIhqCaEIYnhG5kT1ZyPzmu6H/wc0/VPEWH8A6vp9t8Qbm1+q06z0iSGHTrqFtqJdXD3EYb+TJA9Zx1wKtG8bDbRq2cBcdMmVH6KHSfPutJmt0K77dQBt5wK6+pqRksF3Z+aX1kfKnJrMWvMtdNeW0U23jmhLa9vZrhomijEQbdGZOc/FFG4Tbksu0dySR0z/wC6xLyO4v5B6pQOm08AVzLNz6jb+R6vqGl2moKrXYYhD5cixKwCHoxIGMHvnHX5qG4s/wCyWOlxWtzq9wWU+Xfw2VzMpLKuGeJcqrEZwCPbNdS8ey1PTDFahY28GDzP3e53jJbCAbhyGz9vmpb/AMO2fip76TSdRKaxaWt0l3qckX/hd4Y99urh0ZJ4ZBuGUJKJ1+K6t7ZMsWq/B0n9jcEHizwX4m8J6gqK3hNy2qRzQO9xC1y10WjJCg7SCnBAJ9v4uy+C/Eus3N5ouu6TIJra+vrGYyWdkkn1VhOhGWQHOzOPYD3qmf8AZxovhvULTxd8M4L+CJo5tTgHhfw4kE80rqWkvpYJPO84nIIbBwMg8HNYzSdc8V+AtV+Fvw8g0nw9pN9pejfEPxBqm8S3N1aNZJ+7jIbKRfxHcdxBxwQKNzl4vc9F+K99omr/ABA8FaXb3Y8WX2gaVJLY3UltdKLiZ5JkWFo5VUgMj7sZJPGOtbaJ1aQyINoJyB3HtXl/xdPjfS9T8P8AjDQfHqP4OvbXTdHtbGyu45br6dLhXkvHZASC0a7cDI9eCMV6RoLvPY7nj2Bt21epFQWylrW3EcIYYO455NVt1qVtaXDW7TDOzr3x3qyvzHp9kWmQKyjIDYquudUhkn2QzJ+9A9JPYitvl91KXnb4JqV6wnJ9VR3b4VkJ2g8j2NV9qZboyhgcRnJrZx6LFqEBPHmPk5x39q6ePgKLgFRU0VuIkEgH/wAqAaHcQR7pccfq9x7/ADUOqzQr6opAWX9Azj1V0uoWV/HFcWhWWM7C6r6jHnoR7g8Ae5rPyN5mqeIdSumSEaNZapelJL8Rl4YGNvuTdw2FY8DPUdsUTd6Fqx0FotOvr2x1/V9N86WQJHFW8z0P7RYPqfMJeJpI4bq2lQfvJ40kfMhAyT6uozU3+HBXD6iiHjhtRdpCPZST/Sj/AN5b6qNYvPpxPEiSo2pJ5Q8wMCCVhYFhwe2O1Um/Ek+tJhRtOlKMfEj6k8c7lkiTQ4JSkY9TKwY+7fdfrXKF0zUtBZvD0FxqF1LfXGJrXXJVFx5MuRtNxHywBAHTmndqyq+tYRHDHqBTaCFO/wBhwafDKyuvBBbh8Ac/P3q1pRfgux8NeKvGGk6h9UrWUVpfJdJFGrzyxyxqpWBCfQJBIME5Gea9a8E6pa61YX0V9o+m+J4bG6kgvI9TspYLKe1lXBECmJjGDk5G4jPODXn2sSNpPgzxXqsOizXVhpujatqMGo6YsVzJdTwJKVhVEwQSYyNwOO5rK6p4k8W/sZ8I+FNct5/Bt9r3iXVJbKaS8uYXS2s4d01zbGRH3MGGRjAzgjABFd1fJxU0Fol3YqnxStNZ8O+HJb+1urw3Wj2rZjtrm7ubqxgmmQMSQQUjkKsozt6irvQrnxFqr+CfEtt4R8Lw6Ff2OpahqGkSpeJNpN9FeFIri7Yj1szKUbBLOqFSRiobjQPBmqeMvFWmXng+ztvFOgeLtMhfxJB4hWDTdMksWZkaFXi5OWUBlGRnB7CtPosfiKH9kepeJdJ8I2OleGb3xVYyWsLWVo9/Z3l8YHiaDd5oQ8EbiWIQ5yccRlrFq7VHWvJgzF/wkdvpM48M6h4ltrO1Fhby2djBeP5TSxQFhcQSKPRKGYNx0OOOLLQLvx94V8F6lo3xQ8L3fhbUoLeW60vVdEvdGlu5Jh1hn8xN3l9wWyRjg7cGvTbHwfoOk6xJJFLbadc3Ec1pNJPbhTG/LRsWPJU44Yg5zWevfEVjCbm0Vkt7fykRVjjYpgc9AKyYhVleKxEYUFmC5HzUumy+Zq0rQvH9MWzuYkEEZVdvU9+ufitm/w08U2dvbTWEEVzLHOsiT22pWdvblAcnE7yiFscgHBqk8Q2Hgmw8L3t5Ya5qWi+IYb22+kbVIJbu3iaNXLOAQArjBAznn5rOvGu3dSsEuhd6HQYY42knk5Tb85+1Ni8L3el6Xpuq3ms6dpctyoLafdWdz5qtgq5+vWNJGxj9Iz9u9Zt7e4a5k8wENuO8ZPHP9KlF4pnXAZSJCcKD2Pr/7vWfMNNTJAIbgIZYZFXCIpHBPLGSMfOO35pHOlNdJG8tzHG42xyKDKi8+lhGoZQPYe/b3qp+s+pLzIQWIB5JyMVotIghnEKCRRMhP7pD1AIyCAOhNc8X8JI7wPzlQdDbdHbtafELXPgvSvibr2l69ovgDR9L8W6fa3s3haPw3YW8Qf62CW1s32tOHVZGZt5BPQ9qtPhH4W8F6BN4b8Y6D8FI9J8MWerX+qWPg3VdOtgLy4dN9xFFG6xtJu+5POa63inVLa88N61+wTxXePDb3Pjzwze6RpuvRyBbfSNOslmt7hJmPGNi5wThuDwKz/gnxJrmpftA8N+PvBvj7Tr3RdN8e2+g3HhfxFHa30CzXMcKzH6jd5gMZPAU8e3NNYY1b9o01H4s+APGHiTS/iJ4Ts/DV5eNr7RWumaNJLOmqPYbLefB8piZDvUsT6ACCcmivBPg6w8J/Ez4KfAHVtb1LUdJ8N+GfFEet2a2sDQ2lrdSK0SKGIBV0Cs7fCEe9U3jb9nXjb9nlx4H8LeK7ldf8R+ONM1rV/D9zJGhSDVLO3S6uLfaCVwYl3sSCzNu5wMV1tO8P+PviJ+1TTPC2p6euk+LPD01lZa3dkOsVjHCrFzaKwKzKFX0ggMV6hs8VJiP5LCztNa8V/CHwXe3PiXxrBf6Peaxd+L9X1JbXyzG8qKvnX5n3LgDBBPfHNb+70i3u/h/BpHhi48YX/jLwj4mt7rS9P8ABugQ+Jo9StZxJN5qW8pZfIIVcj04yeM154fw4tYV4RfEN4i8Tf8ACr/hr4V/4nufDjvPd/8ACZaabeWe+ltptlzYxC6XgsFTdlVA+4rx1pWNxJZ2Gqa5ceL9X1vVppJraSTw94Ykt4Z7uaGOMyQiRm3IGGCRJ1JODxWsJkR5j8ffAv7b/jf8H7/Qta8Z+GpNN8K2Ol2U8mj2+pRTLOzpOTJ/xC/Z7ltqq35ryye/1h9S0LVfL+ttdU0q9hvAzFRGmqRhJYlYP6o9qsvB6nHtXpfwb8MX/wCz2T4r+A7uCz8dS6/8KbSz8OXzskF5qvl7vq5rZyCjGXPrA5JPBqj8JfsA8U+EvjZ8IfGHj/4laJqmgaJ8RdGvV8NxWmpy3CeJZoWFsl3JGo2jaMcEFsZycZGsb1x9+E2nWvhvXvAcmn63pWuf8JBDplzf6ZYvFefTXOosw8mCRHQPKy5Ckj3xWU/Zj4g0nxb+1nXtH8PTvcadN8Nrv6wQ3ysLbw5qEJWPPqOEjOwY56CvR/iR8C9Q8Q+D/gFrOvahY2GraHJ8WdH/tWwlu7d4NTs/Lh0y6iSUj1KJJFweR/5FeF23jzVdA+Knw6+L8VpaTR+J/B9xfeLmKJPJJqthOYvroycP+5lYeom2b+7VLVlqpT4t+KvC/wp8Hfss+HunNYHxJr0XjG51vVJJLUjTdP0uFZGupmPAlaIbV5y0gztxgg1Vfs5vvhPqOmP8QfAvxJ8Vab4kt5ba4g0PxBYlLWOS7H6reKNS6RngZCKgGTmvR/jb+zfW/Gvge28IaL4kii0r4v6xZzaPo6SLJbRfSSLMl19OwG1w42sc8EDI9uzN8A/A3hyz8T/APCZD4hNp+reIvD3xL8B+H7LTbNFmfxxprB9V82dCqjKJKFOeA2O4qr2+v6qc9T7pZzRz3cXrVNzgmEEEj3J961o0jT9L8Y/DXT7PSzYQ6B8MX8QWeoKNPjuTptrp0lwGJL7Q8qLwvJNanV/DGgafoN3bWOg6TayXVnBLe6ZJpMUdtJDIA6+Q0JCOCvAAyaxviXRPCmh+Gdau9I8Sx3y6xp15c6q3hXwpq1+97JeJYfukt7yZIgSgz6s8kcLj3zqTGGT1/WF0uTVrO+vFmm+osJNPsIrWVrZppIxMt6kjYD+gYXrluQMcwz6K2neJ7mwsfFvjG/1tJbO8l0fV3s4JrCOGJo/NjzCJEO9B/MehxjIrK+EPgv4Qm8R6f4f1nwx4L8F6lqEOrWaW2i2Fnf6Fpt1JOlyt6QqLdK6oVU7sg9vXxVrrP7N/wDhK/D2iXsOmaxoq3niiy0XVte8KNq1vEOqJczrbI5EhZQMoP4VPA6CrfJ9bUzOLDWpfAC+HdW8A6/8UvE3jiy8d3PhbQdO0zT7K20+1gtNQ024e4e4mkSGYqUEcpjbdzkqT1rKfBnxPq+o/Ey/1rT/ABfrNxoX/CKa/N4evtevZtMuNK1O00uSH1W7ysxZJ4weq8Z61e/B3TPCfgr4teC/CHh+21Rbq18VaNZ2q6HrFtc6fqm6aNV8q4gH6oyO/sFHNZj/AIQfxJ+2L9p8uieGvHGreCrnVdUitdFsZ5RA2j3Kos1zfzqh9YhHBHI9vYVj7jf2/wCo9rt7+w1f9nn7RrLw14f0xfHHhPxf4n1a3R9Pe1bTdaJt5YrY3CoGVi+6IDAIyMqSM1b2+ueONZ8S6L4u1rxreTeFPDk/hzQm8OaHcrHpum6qkJQao7swkIGRGBkHBJHcV5f+yP8AZdH8RvjJ8HPCuoWu5tK8a6vPd3Mkm1ftT20kxO7HPpHAHJPArrfGeEfiT8HPiv8AFqz0f6Oz1/4OXlhqFzo7h2/tIaZdxkxRAevMZLMD+qRnJznNK/cxAH7D/i78Zvgn8X9J8PXGveHNUn0W5j0fxPpNit6bXwprlvF5UMcv1TzGRQ8btKqPtG5lGSa9z/aN+1Tx/wDCrQ/FEHjSC6t73xPpD6f4T8i1WS5s7tIX2yTkZMLPtYkHhh7AkV878Q/hv4p8JfE3wzoU8aaTdXGvfD/SdPv7ieCPyR4V1T9zINxwMBDkcsT7muqftd+D+rXXjLwl8NtV8TXnxA8N+MvHHhm+0LWbO1a6up9OnuXkkfzGGITCc7lXGQMdKXHJvr7dLzaW23j2D4iIJLvQ5tQGjCXwGmlUbM0JCf8AuBrz6GmrjJ28/Tz8vhq+htJYjbG4VkRhNKilY4wCEOBggEjuB2ro7XUNG1qyF/qVpZgvbmD6KWTJDqV3+oHA9PMuB8bcdaT+EfBmvpDYNbW/ghvG2nWOgaZ9ey/8O6v41/s6G5s7xQT5Mc4SZpPMQAjapHGCaXpjh5MeOaqc8Qz6Dc6lNqtvqOsabYat+/lm064vJr2NXtBGxjkWQKHBC4wGGe9c+Hng1vFfh/xHH8WvFWi+FD4f8RzWGlaZpNjdO2v2unyCeeaOa2UrM/nRjbFjnDbsYNeg+Kf2d/ELxL4/wDhR4j1RNQhPw48YLrvhKCO3ikMWvW/mWMdyokxgbixYN+v8V6x8av2h+KPDeleGtG8OeJfDOm6L4z8ETeKNGuNLsrfSrOxNrPdNE88jruJNvHGwyQQ+MYb0hZ5Oj59pdzpeveFrKLxLrPjXxfrnh5vAKNq1rJDq2lOmoJr9hYzJttg8LRxgRxFwrbVYk5rVo/hbx18NPhGNYg8N+KfE2reN/GsHhqOz8NeBX1eO01a2sPqxdMxb1IjRAhgGQE4Y54z7qJTe7egtTAKKbLdTXAha6t4ZdSlkjtZLdHV2kMjJ0myST6eK8S/Zj4C0vw5+1Lxh4i1/wAJ6P4N+HOl6lf3Xwo+HfiQ6tJ4jXcyJqSGbdBDOVhIjJ5UvHkfdTr/AL8IhNHj9o8dtsVNxPGEzXnHwj+Fd743+OHxF8XuqTeCrTw5brpkfLJrur3OoRzxOzEFV2WsUgGMntx0r2Symu9TtkgvLW5s2xbvJb3cfpnG4DbKnRlJ9x7Z9qXlE7kNqWiNb/s/8O/FS91nVL268UaDo3iGO7itYNSlvIYtNe2WP9K2/koyKSOSO4y3BPrKN3PHzW//AF5C3UD9Xda2c34pUKJAAD8OEw6ePXRfH8U9U4rMdL4qHwt7T5Z3H6vKgPzJzT/FuvXXh+98NeHdNtrqXX9c1i30DWbG8Z4Lmy1eGR7Z7OYBMhG2jdFN6lZcYHNKyaT6MZrLHx5+zJYrr9oXwZ8E2c3ibxDDfW/wzt3XSDovhTRrP6J9NsXe5t3gFjmIr5UZATzN6FpHrM3bT8GviR4u+E3wP8afE7wzcXcMXii10+zfwpPbabda3A2nCVi39szwFgFhLFRG4X9BOa8+uP7aWD6q3TJ5qy/Zx+4Xw/40kdWAeO/tbRgrAtEJY8A+4wffAx0NYfxHqOua1rOreJo4NF0PTNJ0fV7zRLO4ttPaOGxtdPt7zU7ixQmJZHigjWSSLy5TgLGOcUrZtlG6w9T1TxJYeGNI8e6Vo9z/AGMdV8Ma/wCHI/EXiCwtYJ18PXGi3CKHmuECAJnpjqOMZrm6x+07T/2wfCTwPq1z8Iby9+Ft1qOn+DIvh5pd1r39n60IFhQySWWlh7b0FgwKyOw4K9+K8p+Jti8moeDNf8K3OhaNF8LPCukTWk0YzDql3bsX8zJA3iWRlUdP0g9B6vU/tn8aeCPgz8QfDOlfD5LKz1CHUdMjutPurW5LRr5yT3j29vOgH6HCgJ5jgDGMdSg2ktvJ19fDfcpB0DQfF2n6WnhFJrC+0TXTO1xJqr2MUtrf7yx3xyElVEMrBGUqRzg8HmwH7ZPHXgnVPEOsfCLwN8LPCniebVZNU8P2fws8B6lp8GnzCJUe3YSWW4NhSo8xsL64x79H8SPBfwK+J3jOz0n9lvwc+Ckvi+GSG5v7jWrXUI9JeRXWC4vbPZCsUqhgx8rLYI+MV5v8Y/iN8P8AT/BPwM8B+N4vBNp4I8E+K4tI1KfQbRrUeMtGjguUbVLECO4eSGKdYVjjEnBZRxhqvZLcfxTHxJ8V/iJrXx2/4Sp9c8SeAYPAetLqXh7wfrFxojQ6wslwlpfq9zGfqfJgjLKS3fHaqj4i6x8bNB1P4J+PvGFl491bSPEXjfVItJ0jULnVLjxPH4ft3YNPbO/m7y1u3K8n3x1rz7wne6B40+IfgbTfj98NfAHw3+JGgfETUdT8O6zqWovaQN9ZboLGPUbKbC+Z6XVJxFhVGaB+MPjH9nvhH9r3h/42fB34J6ov7SfEHibS7PV9S8aTHVNKh0uee0t10zz0uHAkECxuWYghixIJ3KwBe/x7B2xsrS31bwHBFqDarq9r4k8RXC3N5qOpbBqC2d5C0hjknVV84ADBKg5B9q6a4vLzwZ4N07SdY0jxJq3/ABOPGWjaDqdrr+o6jJDq37+y0iRrxiUVkkUFT+L9rr4Y/tG8J/Ar4iat8U/gNpOmeLdBl8V6lqulyWjOJbO7ul+ogWa7sZJJYzcBx5G9mO8seDxWq+LP7b/gr4o+E9Xs/G8fiCx8S+I/BNpp+tz67pkdkNOttIsoJJfs0xKSMojWPAPpIbAFTqNa2h81s9CrUmv4bFfpZpNfk8GafadFY4l/91K/aZdS8g7w3xRgOlA6hzFI/AzGahGoLAXeaXhq6KtIL8PLa5aRSEG3J+1ViyCK4LggLn1A9qf4gRbvRp7UAAzc49vevP7/AMF3PilLd7tXsoPP3vGZBhyFByB7D8965Lxn4ksm4CltWz8NPhxr3jrxYdRsb5bGfUZb2+tL68GJJrRPQ8MzKPU27cN4ABJHU5z4a+A/HPjLUfAFxJe6H8WPDvjjxTpCaxbC4a91qytoL6COZ5CRKkclqwjdwqPt4+35L4T0jWfA3xZ8A6vr2i2/jnwx8d/CUdxqUH7l5p7+MBbgCRiI5MJLEccHK4Br6v8AgJ8LPHHwt+J3gy30kW+gL4Osm0658RQzqmnaHrEsirFBdWNvNJl8/wCb9jzWlN7q6fHfgvwL8fPjZ4B+E+i61q3h3xhJa6r4ptNSuLrQruzM2o+LrmCzBCGO8CRrAzTqWm5XO6uu/Ep9Y8X/ABa+I9/rmtSPqfhvUXsNV0bVfGCnX9PtZIYvKgnDW8eFdkBt4wv6QTyAa9T+K3wH8Y/DPUfE3h+Hwzca5Z+FdPjn1v8A4R3ZeGyjUAyPLZNujCEHlWILc8GvIvB3hn4fxfCrUPhzb/A6T4m2WsePJfiNrt14q8SPcxC5dHmhkv5biYMkhDbQgySAOeWMYuKJfIpv9dJ8Lv2VeOfgx4V+LHhzwdq82rXHxr8cJP4n8QSt/wAJBLosdlYQLcyJEp27DHt2rIu4qo6kj2vSdZ+BH7bPiZGfxBN4Y8YeLI7RLK1ktrx7RHuLaLYxAKjbEOOVPYfPl3jbwL/AMN4fGafW/g34B+I/hvTtBe50m+uPCeoNaWNvdC3eMWcqXlrJ+7kXdJGZc9+MV7H4Q/Y18ZeF/2o3HxFtPEWqN4U8ba8tjq1pOlolrJaSXcrDzbiKaWQ+TfRxM4Ysqq4KlVH6KH9dL+Iz87P7TPhT4q+KvH2m+KtP0V9K1LV9Dsre1ubtIzb20RxJ5LJJGo/eM5CjbzuHtXT/wBJjsZ5xEhYxgMoXvyay/hP9rGl+Edauo9KhurLQ7zVpjILCGRfs9nKy7mdZ8wgxqcLvG7JxxVp8Rvj/qHwt/a18Xfby8Xig2Xga3t9KttUVLa7nnvLJYmVBLEhUIe/Brni6+Xrnf6eX31snjj4VWsF5BM/9neH9etbaG5t5hPEDDqFjdJx5mCRv9q9a/YnfTfEr9qH4a3kSBJNW1W7S8LMSAgtZM9K8W8MJ8U/Hjzz6R8N/FGuCJo0aK4uNRtVjQKOhVbmGbC/Y13x/wDs/wDjT4Y/8VpP/wAK88dfDNIPC/hXxdp8HiWz8Paqt9eNqenRXdz+9tJ7v6OFV3BM+YvUV0Xy7xjKNrjLI93pV2kAeSZwmcHJNNMQGfXnB49q0fhXx14k8A6zJqeiaxJjbIrw3FqRHPDLJKGMMvRl29M4OOx6VYeI/wBnWu3OhXurXS3lzbXtrN5Dw+VJIskNyxEV1ZrKkb+Vyqy7dpyTW+oP9OuofQ7fWvHnw2+A3iix8M+M/DPhH4j6v4f8XWt5JHb6lpNjezWF0WkNqwPmQYMoIWJTlgDjivuXwZrWofEWxl8Caf4qktLy2+Mks8XiWzlju9OmXxLKY3jiuWYCIkEfqHQV4B8ZvjN4n1T4V6D8YdG+D3wvvtL8YfBvUdf8TfCu9uLm11bxNb+CLiWxtIGKbtzP0VQxGPkmvov/AIZt/wCE68P2HxE+Fk+j+JPH+qeDJNY0K/1Gw8a6Z4tX+wLhGBRb6RreVf+naQZB49wK557Vj7d9sJvH3wy8W3HhH4d+IP8AhJ/F+vaVfan4p8VTXMFnb7vqtDfyEZCRIwUAkduRkHvKP2PfAfhL4T/FS18E+H/iJe614W8OaVqeq+OdD8Ut4n8Qa3dSpJDBOyxWJVYx5a7Y07eFdU/4az4wgn8Z+GPh14E8Ka7bafJDoEvhiTRJLWGLTyOEiKRKzsD7kE1jvF3w68H/ABZ1/wCMfxG8Gaj42sNevLeG40zTPjJa6dYaNGDK8UdkLe3aSWRQI1VBHnLH8mpm6o3j7aP9k37KvFXxm+J3h+Lxnqfw70rwGkt/r3xMgt8mz8HaVCPNeylTkecXCqEzlmVqJ/at+zyDxfoOu67aaB4i8Y6DYaLqUGrpqnh3Tr8K08mYSbGOWO4CJ+F2jIPPZlFe4/sf/tR+J/8AhRni/wCBHxQ1G612Wyk8VeCNUkjjvn8Q2h0rUhcJb3aYOSj/AL1Tj4z2rRftz+AG1H4xeE/jRqml+I9J/wCGX/HM+qXRjvILf/h7hJcJFEQd8l3A1wBIR1BUEetcxO/2p7+Oj4b+JnxA+OXg+w+KHiW2+NGn6a8iXOp6Xaa6+pag00FtNuNzfvCZHJLtgFmOP1YrpLj9hfhzVPFkfjvxd8QfDem2nwaF1ZaR8W/AGi6+Yp1MxhthDBcQN9wSckYPFehfH/wz8R/Gng/wr4S+CvjXW/Dvgf4I+I47vXfEEyG402+0k6W7E/4U8+VSq5IHJwOC9Iv+JCnQfBnhT9nvxKvbPT/AIsfDLw/pXjDx1rviDwxqvhbwr4s03ybG0kgaGzn+o2kXCZLhiWHGcEcYp3jzxf8Bv2rftAuB8Vf+Fl+GvFfw4+GEOjaXe+H9B1VkOvaM2bvT/3gkjZ3yWz3yBjGazXwj8G+FPg18R7z9ifwZ8btb8SeAPFfhLxnqXxfhh2yafqVlfS3pWxtGjYJDbuVDbDt9GCCM17T/wAJj/wujwFqmt/Efwh8HZPGd7LrWmeHNTt/Gw1qC6mghspLEKNLkYyJvfHYt8cUaZf6MzYOQKiuWJQFSD8GpelU+sXBjT8N+aizA8iGxaJ2Y8KWOCPoP/dPjJbJJPapu6kc81pvCPhK+8dWur6bFdW+9p7fS9Lu5b5hhWl85Ik7YzJnJ5/MVdHjLjNGNfEn4w/EM/A+x+C2lXPgtNL+DltqGhz6vJLqEm/VJLe6N3xCNkaxAJGkahPW3DAFfSq8n8Q+NvijP8Q/GfgfXfEGkWfhvxZ4+u7vVLS0MZ0m+0O0Y2ZguGAEjKtxKzqF3OWwvQdm/wBqX7dZPgP8WPiB8M/BfhDwNqWk+JdE8JeOrLx9qGmTQWZu9O0qe4vIrJJF3MEQIhfB4PvXd4s8Y6HrNtqniCe0N0iHEOgzSNb2SBjvmlkCttlbHyVyaWJwzQ/E7wnpvwV+IPgvQ/FE8Oi6XqcGu6wLbRNWu9Q0jVJZ4XtkWNmcHJiZBFiQcZwQSa8j+Ivjr9rA+JE3hqK9ttT8PwfsUvjb6a1zd/8ACRxvofhqK8sbxjhxZMjLAF5EjFl29q7j4RfCKw+CfxU0n4reJvEE93oWr+CvFdhBpNu7/W2i6jBFIf1jDIzptByAR7Vy/wAYPEeraP8AGPWrfwdo3jF7v4peCLZdU8VWOvxaRp9rrpBkYRn6pCyJwGKnrmp8pJo1JFJr/ivxR4d+IHxM+G8fib6GHwD8QlIvEu2S/wBd/f3pVfZMWEwHP6l64ywV9S9FNp8tZj97h1fvFPf5fOOLNb6f8Q9KgstYupDbFdOvdD8bfDrWNeT/AE68T5g1KxVgPjO4fip/hT4E0f8AZ942vfCfwn+H/wAEr+z8M3Om6V4l/wCEwvFvIpb20uRdXSTRyhQDDHsVWyytnFfYP7Of2C/C/wAfPhFd+N7jxDrt9fqr6To1zpOsW7aP9NESqw3FxazHcWOFwoOM12vjD4W/CD4A/E74e6X8QvgD4I+EfxL0K8jh8P6f4p8Y2dzpUm6fyJpNTu5GyTwR5c0g4J4HBp3jj+I3WX2g3jb4aeNNG8QPa6vrPja3fwfZfH/xhHoepQQwNNLDbaiLiG4dXUeUhRULAHhQFUmsnfX+reJf/C1vCHibUPF/iTwPd+M9R0/xNpvhe6gk0u6XWEiHiyO40+2YrOGiuZGSSTKqWZjwMCvSPGf7Ff2qeJ/iNFoGn2mjfCz4z+PdAF9daFokGla/D4tmnZQNSsrV5bUypKvEWBu4U+xrL/DH4tftM8M/DvX/AIafs7/BX46XniTxNPqut3fhCLwZ8O9Gv4DvlaG2uNMSxMse0r5aQNnOTtkHvf8At1j3K4WfPDZ6x42/Zr4J+MeuaV4N8G+EvjBpWs+JL7Vr/wCGnhfVdEudS8YX6OJrVbWwurZ3YOw2LHwvlEHHUz6F8X/hx4u8I6h8Gfifrfxm1nwD8P8A4r+HLTVrpNPvtXnlm1A21wJW/s5CgijTc3G0eVgk9eWM1X/ax/aH8D/EHwz8MfEvwk1D4B/D7VdRuNasZfAes6b4kgmXUZJre1s4bt7BYI4SowRJJj36cVgF0jxrD+z+58a3Ovz6j4l8C6Q3hyGCz8IW+mT3K6xJNE9laW8YRpMvhgDlhhuKwlvLdxErt23kgr+fkGvSfhLqMXhf4keH3ls18NeJNQhsddWK5jhs3vpF8qCeTy1Y72UBh6cfmuJI3rOeIPCunaLYWk+paLqWvW9teRQbrt1MbXSSSDIjOFG1eO/avNPj78U/EHg7wi9/4e1G80G7+I/wmuPB+jjWdJ1zTLWOO2WK3a48yGdxA27cTyyqG9qsJtdfTvH1DKv+K+6tQfxB8aNa8GwaGZtUvNNjvdP0G5v2S0Dxw72e6k2fY4G3IOOO+7vKPgb4Iv8A4ufE3T9PsvGvh7T5tV8P6voXia2sdKurzRNQtYPK/tS3t7rlJ4S8kSNIdqZJxzz5z8V/EvjT4j+D/En+JbxV4c1T4c6gXWHyPEGnW6XEjBCUjtzLJMcN0GwE9Oa2fhD4ieI/FHxF1JrHX/8AhYV+tjaanZXaGyu3k0uOaN/N0iYMFaIFVHD8E8EVn2p0/sPx/wDEfx1+Pfg3xx8M5vhU2keOtP1rxR4Kg8CXet/8S+KaIWcmtXF/a5U+ZPNcxqhySCo7c17R8GviZoPhvwfqvw+8XfFzx98I5PFGu3+oPo154L0i4TxrNFLGkQmF7EjQPl1TcG/g61wr6nf6xos2h+IPHGiareQar4e05rjUdf8ArLrT47GFUto3sMW7QvJgCVlByTWD+OX7EfjH4bfDyP4r/C+Pwn8SdM8D+HorXxhqHxH8T6DbrFCsOW0mK8vfOeYZAUtCcHgZo2+2/wBpPl6Z8RfjP4n8PfDj4a+KrXx748/4WT4l8GzatpXxBvWg+r8LJqUU4up7dlUpHuLMNhQnrjvmvOPA+l+J9DvfGnxDcTp4L8H61HbXGk6bri63rfj3Wmt1nj8ryybiKYfqG0/3rqtf/ZJ+0vxHqKa5rPxr8B6Xd3v7q6udQ8QeDtQnmu4xAI8raT7E8siJCMBewq6sPFugeP8AXNWg+LM9xqPhLw9aeINNsde0m8j0+3t3W3t4Cj2p2FZEWKC2G8cMXwQOaWP3D22+lfs81zwP8avAfir9pOi/APxP8RfEUXitNRm+F3hXUYdSkLq5Y6fYxLDZKvPl+TDGBjrQfwC+DvwV8UfCQ/F3wrH8fIfiZqfi3xNd65L9VJcXN0LG5WAEY9CiHcpIx6xnHav0Ph/4aW3gLxonh3Qrfw5Z694L0vT4dGguPOsvpsxSTGaGRWCqA7lxg5wK3PjP4afhLot5cXkGz/iFpXjC6Z0VFRXV5A4Ib+8iuK2njjGNXm8Sv8Tfi94t8J3Wva7beLdYhs9Z1LUF0PV4xdXlvcNJJNJoGrPGAkjKQNrE5Qj3wK5P4sfAT4hfC3x5pPwz8FfELwr8WfB/ir4lWs/xJkku9HbxDHJOmn3WnXHmHyrd2jaOOJ13+pj6skdJ+HsC61+1T4beBNfTW4bbU/irdXksaXNl5sKQaReQM2cZV2jGBXu6fDj4CQfEzXNO+LPxHtrHxxoNjrmn6vq+nWbaI6FXgGo6XNKZEkjniaR9jMQCi5Ks+CnJMzOr1D9fLRKelKo0+K2o16qvgP0lf4N9ZXKZ6Pf6U1Qc9BmhjKNZYu+vqxUGQYB44qbzd5+aqNQnABnxjGSCPzW6+A88Xhz4p6RJd6Yb27vXaG31OyM8FnPp19Zz28rQ3KBZhI5vRGIgByh/OKm3XH/p+ofy9mFiZ3fddBefAjGPY/A4pTe7KrTwHyTt3nrke/6vbt9sRcJgxHKKWKhzxwOoH5yKJ8qQKQjEkdSDn7ivA7XtBJEMdgBweMkmrTSNGmvYDJagKWJA3dz71FpNh9ZOVlbKq2SPfFbi8ks7yx02fRrqDVLK1klhvbnRL2KS0yV2KyhmVvQTgjPIOPgKN3s3v3Jy2KLAD/4zj8U7eOeePxzXX8IvgH8DPE3inxl4q8S/FLXfE3iG4s49VtdP03UbG60xJbpLhpJBIqQG7hQvs3Eg+dkdK8w+EvwE8LfEjx74g+O+t6P4m1S4uraHxT8RprLxD4TxcNK8d1qFpbIEkj37vTEilCPxjHaH7KwsTbPYv2tQeE7H4V6V8TPAfjjx74Y8XeKfFFtDp02kTW2oaJrTWFzb3sdvqGx5YmP7pj5YXPPuKx2v/s6/aJqGi+O/EGi+DNX8X+EtE1y/tPF+jQ6pp80sGmn91DczTXFshxuxsR2yGHtWI+En7N7P4deG7zwX8JPip8CL3S9a0rVX0DxzqsXxA0e8LLJb3DzxXViGgLHaBhGyDhun69Y8e+PPg5onwJ+KVlP4r0jWPA2pQ3umza/p03ie1aOJrOS4iAhV2IJb1Nkjjpmq+oWNuRFtDEkeC/xLvpL2+u3C6dPCYtOuNTmluJI1wL9/rCu4wlVOCcHmvKvgF8F7HxU7fHKL4f+KtP+J0s8PxN8QWWiaXJa+JLq/v41uNVitZjmJ7mCGNJJBGGZBgZwKzOu/spn8e2fww03xD+z3xxZf8Qh8Y6l8bfEPjMeDNUnsE11/LgNrB9CmnXEZTfu85ePyK+m/Ynw4+Asnxb13QPif4q+M/jXx5rmpDWdOttOk+KcOleHNJnvr2JLfT9MumQGOLzEYHfnJANOzvEDLxvYfB6/8AC/xW8N3N74c0GDQ08H+FJV1Wx0SyjMFjcXfm+aJYUJwGIPPqB6d62Xws8Zfs2+LoLXXvjD8K/jV4YuLaPV7O5X4e/EHVfDjrCYZDC1s80qsqqSxGSz9cHnf/ALLn7I/A3wX0wfEj4N2uo+NvFWvRapoNnFHqMlpo09ncPZxW1wLKB1kQO5Bb1EZIORmtz/iQftQ+MvC3xs+Gnwv8S/FTxbp9jqui2XhjxB8TvD3jTxN4w+q2IY47xjaskaE5aQ8ALn22zL79lN/jxzU5PgV8Mfi7e23g/wCKn7ZPDPhbRvCUVn4e8O6jr2heLFGl26WyRwz38KSwJEAi4RUbgcV4j8SPiJ4f+J/wl+LXgTSNGXTLl9A+H/hNdBvtXu20uLxBpcdwwvpJDHLM0DbyIwQQAeor6k8F/wDDOkvwf13x9B4Z8K/FmHRdRMnhS3+D2i/EO10q1AJlWVrlNMikmDttBUEgrkZ7U+5+Fn7V/gZ8N7jxh8Q/iL+zr4T8Paa7ppTfD2+8Y6hbvOJVMhhvvJG4KAoTcNoyTT8/9yBv9Oz4PfDT4s/Df9kuv/s6+PFl8SPiN4n+NV5qPh3R7nV7C+trGaZZ7O5tLuOOETpDIqeZ0b7Ed/j3X4V/AL4Q6h8J/h58IONH8JweE0tta0PUbiO2hkk8NP4q1bVJCyJ5cq/Vjy2RRhgBivpC4/Z1+1f4f+F/Gmn+D4fGnjH4s3vxgn8OeKXvtQ8MaJF9LbRxW8ltdRzXUtlYpK+9EUs4YqMgjmkPgr+0PwB8LPH2hfDXxVpGvfCH4jaFrWoeD/FfhzW4by/s9J02GSJ7q/v7W4nRSI8S4jALnoa6frU3+o8z+CvwF8G+LPD/AMJvEXgjTLRJfA2t+JINZ8P3K6TdfD+2vp42vn1zQvJSKLJQxNG8TAgsRVT9ov7K/wBouq/tafCz4n+CPEPxB8P3+kfEvTtYtH+F3hG6XVdMu0ivVSOKG7YQSIFOCdmK+pPFXgXwPoP7L73Ovfsv8NfFLwPq3xG8PQeOdL8V6DdaTqHhGaTz3u7yYzsRchVJAHPTiv0L8DeGPAt74I+K2n+LPD+g+INX8PS+CvDMOnabrOuTu7at4iit1uHht8MZHJJGTjAXGRxzV3eKXWvMzBYfFD4ffD3xP8R/A/xP1f4Nada6LceNLXRNV1bTLOKGKymS8uINM1m1XlUZGJZsLhS68dMXEv8AB8I+Dvgvr2h+IdA8P/sy+Bvh5DpviE+J9b0DQNB8MtoUdvNdJYeGp0to58gHdGi/bNeP/sk+CnwZ8AaJ4x/aP8ReC7m78N6rqOpaDo2o+M9AvPE2tQJf6U1lD4h8v95bx3CzKSByFO4YAr6K+P8A/wAFD1eVP7Zfsw+MvDfxo8e+Mf2n6H4E8G+Jdah13Vb2yXw7Z6r4gltGhlCRJbMUZAowCQCOKd52j+oZqFyNP4J8K6Ze/s/+Fvjj8RFnv57Y6P8Auog4+n03U9Cjzx3nt45MehgRg4rnfF37SfBHx48LPPdXWqfBH9oEWp6xHZahp4OqXnhfUZpFLW+g6jKdv74kKFmywHpOUr6W+GWh/Ev4n+LLn4L+JPAW6f4IeNjZN9K7Jq+jTytJ+9ltX9Mi7j3O3HevWZvDNrZr5BvmaPcNqhTzn85rzsvpeuDxeXNP0fzQJLZ1GfcgVJLazywERPjLAP8A3r0m+0mGVY0fJWLJ5/NTxKfLzsA/lJBqOLmv9fHzWbNrHfv3qHrQV/pMF7M7TMOGJyK9FtJAoxgcVmfEw3RXZX9OXz9qwdLz6NV19b69k/sLxXHf6xo1xI/hnV7Yvx+7dppSRx6vL+4rnlwftL/aL4k+JOjPFd6Tci60zWvKtoXt7y0iDPBaRD9xGgTJJCh3Az7Gvevh/wCN7Dxh8J/FPgHxL+0jU9X1K1N9q9l8R/hxHZNqtjqVws8H1Gn25RJpRJJEYWJ9Ixk45Gq/aL+z/wCCn8W/B/QbXSvGfhz4WfCHSYr3xZbajqOoaB4kj+iYXFy4Nm4jt1kCurq7KzAEZXNc75WN8v8AI7+nP4v8eeEtO8bHwl4X8faf8GfEeo66+m29tpT3Wn3Xjm0hvppUhgWJhJNGrFEORjKkda8N+NH7S/gj4ww6PqGg6z8VNQ8ZQW3xD0rxDrqm38Px6nPJp8Yl3MhbZ5e1Sfs3Pczk5z3v2bfE34Jav4u+CHju6m0zStZ+Hni/xHZ67ofxBvdZtru+1O1u4ImuNyxeYC7rGFA6rnoCK8R+FPwl/Z7df2jfFd7xRH8NfFKza14f1M2n1l5pSWDPZ6ldSaLqNzAzLHcSj6yJSQBsOBWuWtauHlrx34N8G6b4p8Oa9e3ni6w8Va/4M8UvZeKPD8cUYhh1u3ikEEVxczOWUwsJNu1VwcZqw8T/ALPvgr46ePde/wCFhaz4ht9b8H3/AI3+GHi7TbmG40b6+2tYtP1v/hO7PZKl3HNdvdMLOaO5jCqWjwcYPoXgDwv4N8Nfs2sNY8I6xaeK/hrJ4IkiX4geHNGfQfCesX2ly6bd2V8iq5zOjq0SEHBOM1xvw7+J3wmuPHfwjmj1TRj4Y8L+ONBmmHgm6tZL6PV5ZraJdE80bZFiKRiHzVYHtUuOvFrX0tDqfiTW/D3xT+CsfjT4gza1+0nUvEWnab44+M3xHu9Muri2n8VrrV7YavqF3GjQq8uxJLdFy2FTsK95+DnwF+HnwA/Zzrfhyy8TeJfE+j+Gtb8U6jp/g61uNP8AHHieIXu1GlVhFHJEoA6DOMYqv/aT+0b4Q6j8FPH/AI88JfGfxNp/iX4Sff1TQdU8P6laXiWOu6bo1x4pWZ7mWSNJJtSntZJGGAihQBiMeXeJP2feD/EHiPVk8PfDTxJpt+3xX1H4T6nrGr3cLaTq7WUMpWMww/vI1ktMPKv+2VHeruzJt7o/+ndPRfAXz4V+0P8AZP8AEHijw/4x0CbQfB/h3xhPpHhzR7eK2vjsYz6jPGtxfzXjrEV/QFGI1xxmqG20T4jfsuvbf4k+MdS0S30b4kzabq2p6hor2bvZStqMy3Gu2MblhLa3l0pXYFI3Mcdq8u+D3wZ+GP7U/i08GfEHTvH+k6PrHhfxV4Z8YS20d7p95eWM8MO/Y4KshMmFI5I4OMdq5fxf8FPF3wf8VeJfFfgHxJYeBte1eDVtJ8YyeF59W8N2N3LILfTntb95oJeEDYBABzU+S69i+tv13vCH7c/hn4OfFLX/AI3/ABN0z4k3Hgnxrp2meDrf4iGN9b0yOeFWt9TsdP8AJv7gyGNUkGxlXbhSCO1Wn7LPCng/VfEXwa/aDqcuk6dZWVx8VLk+NfiB4g02C0axjFxfrY6fY6dJDNxGjRzRLsG5huOTXmv7K/h78Q/2W/BviTQ/HXgm8Xwl8O5JNG0f4hL4e1CzNnZzPtkuNOZj5UJjdJNrYjPq52rV9+zH4dWPxn+JXj7w1c6r4B8NfEfwhDHZDxhodhf2/wBbPbXYt7a3i8r9+WZg5LbQPakvP6S/hv8APsqGy8SfF3Sdat/DnhzVPEXwt8ZeOodZ8TX3izx14dt4/EtncwCZWN1KvkOHVnLxxDOT9q7HVNu9K09HhhsNZ+Bl1a3nh6Z9aTwjd6X4YE9xHDINXs/EGoWaxbzFhxGxj3LjPTxPRP2dftn8JfGjwppPinw14W8M/CX4wapE/iTw3Z+PD4kkm1n6d1sLG70y9gN1G6s8YdZRGfXgcjNey/FVz+xn4ofCHWNV8A3HhzWNV1Hx1aeNfCnhfR9G/sHSJNNLXN9pmpNcJGWRwgCEHnOK3u1S+K9Q1f9k+o+FNc8C/8AC8viRpFn8PILjSfAOt+Jta0e3unuYJIfKl1G5hlV4GYbQwb2PIr1T4J/Cj4jeJvg/wDHb4rCzn1DStI+IOuaF4n8TW1o8LtN4z8YQX1jDbW+5UhDWkZ2L2K16B+0/wAW/Az4y6x+z7Xvjj8GtK8H6pqkfwo+G/gPSTdeONAjjMmmXkOiTyRfxFGjXHY9g1Rf8KY+J/xl8O+CPjB4a8ZfG3xD4h8P6d8LfCPh66s9K8O+G4rnxBrGq3b/ANU+4jZNwHHNDNgOz/T0fQ7L4S6p/wANLafvPiDrPxHvvHmm+FPAfij4ya1oOl6RJpGgTXj6tFa6pHPvEhZAcMmcnG3vWh8C6/8ADPTfiHnUfFo8N6x4F1vw/r2p+E/hi1vqGiC7Rbi5vfF2r6VdXTXD+dIitbMqoCBhRzyfLf8AhbPwK8S+I5vFninw3pKz6/bG3+IHhPxhqet2BZUEeobLzSVkKYKBgpIz8ZqPwH8VPgj8VvhLonwT1z9n7xJ8P9J13XJ7vxZ4Q+IdvqGv/UtZxb7bXy5A4BJ3SAc92wK7eYgaer8/qP/Z" 
+                             alt="Maneesh V - Professional AI Automation Developer" 
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <!-- Floating space elements around profile -->
+                <div class="absolute -top-8 -left-8 w-4 h-4 bg-accent-cyan rounded-full animate-twinkle"></div>
+                <div class="absolute top-4 -right-12 w-2 h-2 bg-white rounded-full animate-pulse-slow"></div>
+                <div class="absolute -bottom-6 left-12 w-3 h-3 bg-cosmic-blue rounded-full animate-twinkle"></div>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4">
+                <span class="gradient-text">Maneesh V</span>
+            </h1>
+            <h2 class="text-xl md:text-2xl text-gray-300 mb-6">AI Automation Developer</h2>
+            <p class="text-lg md:text-xl text-gray-200 mb-12 max-w-3xl mx-auto">
+                Building AI voice agents and automation systems for service businesses
+            </p>
+            
+            <!-- CTA Button with enhanced space theme -->
+            <div class="relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-cosmic-blue to-accent-cyan rounded-full blur-md opacity-70 animate-pulse"></div>
+                <a href="https://cal.com/maneeshv/book-a-call" 
+                   class="relative inline-flex items-center px-12 py-4 text-lg font-semibold text-white bg-gradient-to-r from-cosmic-blue to-accent-cyan rounded-full hover:shadow-2xl hover:shadow-cosmic-blue/50 transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-rocket mr-3"></i>
+                    Book a Call
+                </a>
+            </div>
+
+            <!-- Floating particles animation -->
+            <div class="absolute inset-0 pointer-events-none">
+                <div class="floating-element absolute top-1/4 left-1/4 w-8 h-8 border border-accent-cyan rounded-full opacity-20"></div>
+                <div class="floating-element absolute top-1/3 right-1/4 w-6 h-6 border border-cosmic-blue rounded-full opacity-30" style="animation-delay: -2s"></div>
+                <div class="floating-element absolute bottom-1/4 left-1/3 w-4 h-4 border border-white rounded-full opacity-25" style="animation-delay: -4s"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    About <span class="gradient-text">Me</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-cosmic-blue to-accent-cyan mx-auto mb-8"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card rounded-2xl p-8 md:p-12">
+                    <p class="text-lg text-gray-200 leading-relaxed mb-8">
+                        I'm an AI automation developer specializing in creating production-ready solutions that automate 
+                        lead capture, qualification, follow-ups, and appointment booking. Skilled in Retell, Vapi, n8n, 
+                        Make.com, and Cal.com, I help service businesses like dental clinics, real estate agencies, and 
+                        local providers replace manual front-desk work with scalable AI systems.
+                    </p>
+                    
+                    <div class="text-center">
+                        <a href="https://cal.com/maneeshv/book-a-call" 
+                           class="inline-flex items-center px-8 py-3 text-white bg-gradient-to-r from-cosmic-blue to-accent-cyan rounded-full hover:shadow-lg hover:shadow-cosmic-blue/30 transition-all duration-300">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            Let's Discuss Your Project
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    <span class="gradient-text">Experience</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-cosmic-blue to-accent-cyan mx-auto mb-8"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card rounded-2xl p-8 md:p-12 mb-12">
+                    <div class="flex flex-col md:flex-row md:items-center mb-6">
+                        <div class="md:flex-1">
+                            <h3 class="text-2xl font-bold text-white mb-2">AI Automation Developer</h3>
+                            <p class="text-accent-cyan text-lg mb-2">Freelance</p>
+                            <p class="text-gray-300">2024 – Present</p>
+                        </div>
+                        <div class="mt-4 md:mt-0">
+                            <a href="https://cal.com/maneeshv/book-a-call" 
+                               class="inline-flex items-center px-6 py-2 text-sm text-white bg-gradient-to-r from-cosmic-blue to-accent-cyan rounded-full hover:shadow-md transition-all duration-300"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maneesh V - AI Automation Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion@10/dist/framer-motion.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'inter': ['Inter', 'sans-serif'],
+                },
+                colors: {
+                    'space': '#0f1419',
+                    'cosmic': '#1e3a8a',
+                    'electric': '#3b82f6',
+                    'nebula': '#8b5cf6',
+                    'starlight': '#ffffff',
+                }
+            }
+        }
+    };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .space-bg {
+            background: linear-gradient(135deg, #0f1419 0%, #1e3a8a 50%, #0f1419 100%);
+            position: relative;
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        .floating:nth-child(odd) {
+            animation-delay: -2s;
+            animation-duration: 8s;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .project-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+        
+        .project-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1e3a8a, #0f1419);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="space-bg text-white scroll-smooth">
+    <!-- Animated Stars Background -->
+    <div id="stars-container" class="fixed inset-0 pointer-events-none z-0"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-xl font-bold gradient-text">Maneesh V</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-electric transition-colors">Home</a>
+                    <a href="#about" class="hover:text-electric transition-colors">About</a>
+                    <a href="#skills" class="hover:text-electric transition-colors">Skills</a>
+                    <a href="#services" class="hover:text-electric transition-colors">Services</a>
+                    <a href="#portfolio" class="hover:text-electric transition-colors">Portfolio</a>
+                    <a href="#contact" class="hover:text-electric transition-colors">Contact</a>
+                </div>
+                <button class="md:hidden text-white">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <!-- Floating Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="floating absolute top-20 left-10 w-4 h-4 bg-electric rounded-full opacity-60"></div>
+            <div class="floating absolute top-40 right-20 w-6 h-6 bg-nebula rounded-full opacity-40"></div>
+            <div class="floating absolute bottom-40 left-20 w-3 h-3 bg-electric rounded-full opacity-50"></div>
+            <div class="floating absolute bottom-60 right-10 w-5 h-5 bg-nebula rounded-full opacity-60"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
+                <!-- Profile Photo -->
+                <div class="floating">
+                    <div class="relative">
+                        <div class="w-80 h-80 rounded-full overflow-hidden border-4 border-electric shadow-2xl">
+                            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAFAAUADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKK<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maneesh V - AI Automation Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion@6.5.1/dist/framer-motion.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'inter': ['Inter', 'sans-serif'],
+                },
+                colors: {
+                    'space-dark': '#020617',
+                    'space-blue': '#0F172A',
+                    'space-navy': '#1E293B',
+                    'electric-blue': '#06B6D4',
+                    'bright-blue': '#3B82F6',
+                }
+            }
+        }
+    };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #06B6D4, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .space-bg {
+            background: linear-gradient(135deg, #020617 0%, #0F172A 50%, #1E293B 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .parallax {
+            transform: translateZ(0);
+            transition: transform 0.1s ease-out;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.2));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(6, 182, 212, 0.4));
+            transform: translateY(-2px);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(2, 6, 23, 0.9);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .booking-btn {
+            background: linear-gradient(135deg, #3B82F6, #06B6D4);
+            transition: all 0.3s ease;
+        }
+        
+        .booking-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-space-dark text-white overflow-x-hidden">
+    <!-- Animated Space Background -->
+    <div id="space-bg" class="fixed inset-0 space-bg z-0">
+        <!-- Stars will be generated by JavaScript -->
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="text-xl font-bold gradient-text">Maneesh V</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-electric-blue transition-colors duration-300">Home</a>
+                    <a href="#about" class="hover:text-electric-blue transition-colors duration-300">About</a>
+                    <a href="#skills" class="hover:text-electric-blue transition-colors duration-300">Skills</a>
+                    <a href="#services" class="hover:text-electric-blue transition-colors duration-300">Services</a>
+                    <a href="#portfolio" class="hover:text-electric-blue transition-colors duration-300">Portfolio</a>
+                    <a href="#contact" class="hover:text-electric-blue transition-colors duration-300">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 hover:text-electric-blue transition-colors duration-300">Home</a>
+                <a href="#about" class="block px-3 py-2 hover:text-electric-blue transition-colors duration-300">About</a>
+                <a href="#skills" class="block px-3 py-2 hover:text-electric-blue transition-colors duration-300">Skills</a>
+                <a href="#services" class="block px-3 py-2 hover:text-electric-blue transition-colors duration-300">Services</a>
+                <a href="#portfolio" class="block px-3 py-2 hover:text-electric-blue transition-colors duration-300">Portfolio</a>
+                <a href="#contact" class="block px-3 py-2 hover:text-electric-blue transition-colors duration-300">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative z-10 pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <!-- Profile Image -->
+                <div class="mb-8 floating">
+                    <div class="w-48 h-48 mx-auto rounded-full overflow-hidden border-4 border-electric-blue shadow-2xl">
+                        <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCADwAPADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//" alt="Maneesh V" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold mb-4">
+                    <span class="gradient-text">Maneesh V</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-6">AI Automation Developer</p>
+                <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-3xl mx-auto">
+                    Building AI voice agents and automation systems for service businesses
+                </p>
+                
+                <!-- Multiple Floating Elements -->
+                <div class="absolute top-20 left-10 floating" style="animation-delay: 0s;">
+                    <!-- AI automation technology concept with circuits and neural networks -->
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200" alt="AI automation technology" class="w-16 h-16 rounded-lg opacity-30">
+                </div>
+                <div class="absolute top-32 right-20 floating" style="animation-delay: 2s;">
+                    <!-- Voice interface technology with sound waves and AI visualization -->
+                    <img src="https://pixabay.com/get/g8ff60d496e1d9becf2e95a231498dad8a152c2a50f0802247d9b00d9087c43b0cb8cdcc3e9cde6a0bef43ad30232cab03ff7242f66bb445377689942eb87e5a1_1280.jpg" alt="Voice agent interface" class="w-20 h-20 rounded-lg opacity-20">
+                </div>
+                <div class="absolute bottom-20 left-20 floating" style="animation-delay: 4s;">
+                    <!-- Workflow automation systems with connected nodes and data flow -->
+                    <img src="https://images.unsplash.com/photo-1559028006-448665bd7c7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200" alt="Workflow automation systems" class="w-12 h-12 rounded-lg opacity-25">
+                </div>
+                
+                <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+                   class="booking-btn inline-block px-8 py-4 rounded-full text-white font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-calendar-alt mr-2"></i>Book a Call
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-6">About Me</h2>
+                <div class="w-24 h-1 bg-electric-blue mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="glass-card rounded-2xl p-8">
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        I'm an AI automation developer specializing in creating production-ready solutions that automate lead capture, qualification, follow-ups, and appointment booking. 
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        Skilled in Retell, Vapi, n8n, Make.com, and Cal.com, I help service businesses like dental clinics, real estate agencies, and local providers replace manual front-desk work with scalable AI systems.
+                    </p>
+                    <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+                       class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg">
+                        <i class="fas fa-phone mr-2"></i>Let's Talk
+                    </a>
+                </div>
+                
+                <div class="space-y-6">
+                    <!-- Stunning space moon background with stars and nebula -->
+                    <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Space moon background" class="rounded-2xl shadow-2xl w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-6">Skills & Expertise</h2>
+                <div class="w-24 h-1 bg-electric-blue mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="glass-card rounded-xl p-6 text-center">
+                    <div class="text-4xl mb-4">
+                        <i class="fas fa-microphone-alt text-bright-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Voice AI Agents</h3>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <span class="skill-badge px-3 py-1 rounded-full text-sm">Retell</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-sm">Vapi</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-xl p-6 text-center">
+                    <div class="text-4xl mb-4">
+                        <i class="fas fa-cogs text-electric-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Workflow Automation</h3>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <span class="skill-badge px-3 py-1 rounded-full text-sm">n8n</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-sm">Make.com</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-xl p-6 text-center">
+                    <div class="text-4xl mb-4">
+                        <i class="fas fa-calendar-check text-bright-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Scheduling Systems</h3>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <span class="skill-badge px-3 py-1 rounded-full text-sm">Cal.com</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-sm">Google Calendar</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-database mr-3 text-electric-blue"></i>CRM & Lead Management
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge px-3 py-1 rounded-full text-sm">Sheets/CRM integrations</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-sm">Lead scoring</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-comment-dots mr-3 text-bright-blue"></i>Communication Automation
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge px-3 py-1 rounded-full text-sm">WhatsApp Bots</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-sm">SMS Automation</span>
+                        <span class="skill-badge px-3 py-1 rounded-full text-sm">Email Workflows</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+                   class="booking-btn inline-block px-8 py-4 rounded-full text-white font-semibold shadow-lg">
+                    <i class="fas fa-rocket mr-2"></i>Build Something Together
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-6">Services</h2>
+                <div class="w-24 h-1 bg-electric-blue mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card rounded-xl p-8 text-center hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-6">
+                        <i class="fas fa-phone-volume text-bright-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Voice AI Agents</h3>
+                    <p class="text-gray-300 mb-6">Inbound/outbound receptionists for calls that handle customer inquiries 24/7</p>
+                    <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+                       class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg">
+                        Book Consultation
+                    </a>
+                </div>
+                
+                <div class="glass-card rounded-xl p-8 text-center hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-6">
+                        <i class="fas fa-calendar-plus text-electric-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Appointment Booking</h3>
+                    <p class="text-gray-300 mb-6">Automated scheduling and booking systems that integrate with your existing calendar</p>
+                    <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+                       class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg">
+                        Get Started
+                    </a>
+                </div>
+                
+                <div class="glass-card rounded-xl p-8 text-center hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-6">
+                        <i class="fas fa-funnel-dollar text-bright-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Lead Qualification</h3>
+                    <p class="text-gray-300 mb-6">Automated lead capture, qualification, and follow-up systems to maximize conversions</p>
+                    <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+                       class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg">
+                        Learn More
+                    </a>
+                </div>
+                
+                <div class="glass-card rounded-xl p-8 text-center hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-6">
+                        <i class="fas fa-chart-line text-electric-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">CRM Integration</h3>
+                    <p class="text-gray-300 mb-6">Sheets/CRM integrations for seamless lead tracking and management</p>
+                    <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+                       class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg">
+                        Discuss Project
+                    </a>
+                </div>
+                
+                <div class="glass-card rounded-xl p-8 text-center hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-6">
+                        <i class="fab fa-whatsapp text-bright-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">WhatsApp Automation</h3>
+                    <p class="text-gray-300 mb-6">WhatsApp, SMS & Email automation workflows for customer engagement</p>
+                    <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+                       class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg">
+                        Explore Options
+                    </a>
+                </div>
+                
+                <div class="glass-card rounded-xl p-8 text-center hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-6">
+                        <i class="fas fa-plug text-electric-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">API Integrations</h3>
+                    <p class="text-gray-300 mb-6">Custom webhooks and REST API integrations to connect your systems</p>
+                    <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+                       class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg">
+                        Get Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-6">Portfolio</h2>
+                <div class="w-24 h-1 bg-electric-blue mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card glass-card rounded-xl p-6 cursor-pointer" onclick="openModal('project1')">
+                    <div class="text-4xl mb-4 text-center">
+                        <i class="fas fa-tooth text-bright-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Dental Clinic Voice Receptionist</h3>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge px-2 py-1 rounded text-xs">Retell AI</span>
+                        <span class="skill-badge px-2 py-1 rounded text-xs">Cal.com</span>
+                        <span class="skill-badge px-2 py-1 rounded text-xs">Make.com</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">Automated receptionist handling patient calls and appointments</p>
+                    <div class="text-electric-blue font-semibold text-sm">Click for details →</div>
+                </div>
+                
+                <div class="project-card glass-card rounded-xl p-6 cursor-pointer" onclick="openModal('project2')">
+                    <div class="text-4xl mb-4 text-center">
+                        <i class="fas fa-home text-electric-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Real Estate Inbound Agent</h3>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge px-2 py-1 rounded text-xs">Vapi</span>
+                        <span class="skill-badge px-2 py-1 rounded text-xs">n8n</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">Voice agent for property inquiries and showing appointments</p>
+                    <div class="text-electric-blue font-semibold text-sm">Click for details →</div>
+                </div>
+                
+                <div class="project-card glass-card rounded-xl p-6 cursor-pointer" onclick="openModal('project3')">
+                    <div class="text-4xl mb-4 text-center">
+                        <i class="fas fa-bell text-bright-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Appointment Reminder Agent</h3>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge px-2 py-1 rounded text-xs">Retell AI</span>
+                        <span class="skill-badge px-2 py-1 rounded text-xs">Make.com</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">Automated reminder calls for scheduled appointments</p>
+                    <div class="text-electric-blue font-semibold text-sm">Click for details →</div>
+                </div>
+                
+                <div class="project-card glass-card rounded-xl p-6 cursor-pointer" onclick="openModal('project4')">
+                    <div class="text-4xl mb-4 text-center">
+                        <i class="fas fa-user-check text-electric-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Lead Qualification System</h3>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge px-2 py-1 rounded text-xs">n8n</span>
+                        <span class="skill-badge px-2 py-1 rounded text-xs">Sheets</span>
+                        <span class="skill-badge px-2 py-1 rounded text-xs">Gemini</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">AI-powered lead scoring and qualification workflow</p>
+                    <div class="text-electric-blue font-semibold text-sm">Click for details →</div>
+                </div>
+                
+                <div class="project-card glass-card rounded-xl p-6 cursor-pointer" onclick="openModal('project5')">
+                    <div class="text-4xl mb-4 text-center">
+                        <i class="fab fa-whatsapp text-bright-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">WhatsApp Lead Chatbot</h3>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge px-2 py-1 rounded text-xs">WhatsApp API</span>
+                        <span class="skill-badge px-2 py-1 rounded text-xs">Sheets</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">Conversational bot for lead engagement on WhatsApp</p>
+                    <div class="text-electric-blue font-semibold text-sm">Click for details →</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-6">Let's Build Something Amazing</h2>
+                <div class="w-24 h-1 bg-electric-blue mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <!-- Beautiful space scene with moon, stars, and cosmic atmosphere -->
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Space moon background with stars" class="rounded-2xl shadow-2xl w-full">
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8">
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-envelope text-2xl text-electric-blue"></i>
+                            <span class="text-lg">neeshuvaninagara@gmail.com</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-phone text-2xl text-bright-blue"></i>
+                            <span class="text-lg">+91 6238602144</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <i class="fab fa-linkedin text-2xl text-electric-blue"></i>
+                            <a href="https://linkedin.com/in/maneesh-kulal-9728ab372" target="_blank" class="text-lg hover:text-electric-blue transition-colors">
+                                linkedin.com/in/maneesh-kulal-9728ab372
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+                           class="booking-btn inline-block px-8 py-4 rounded-full text-white font-semibold text-lg shadow-lg">
+                            <i class="fas fa-calendar-check mr-2"></i>Schedule a Call
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modals -->
+    <div id="project1" class="modal">
+        <div class="glass-card rounded-2xl p-8 max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold gradient-text">Dental Clinic Voice Receptionist</h3>
+                <button onclick="closeModal('project1')" class="text-2xl hover:text-electric-blue transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-300">Developed an AI-powered voice receptionist for a dental clinic that handles patient calls, appointment scheduling, and basic inquiries 24/7.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge px-3 py-1 rounded-full">Retell AI</span>
+                    <span class="skill-badge px-3 py-1 rounded-full">Cal.com</span>
+                    <span class="skill-badge px-3 py-1 rounded-full">Make.com</span>
+                </div>
+                <div class="bg-green-900/30 border border-green-500 rounded-lg p-4">
+                    <p class="text-green-300 font-semibold">Results: Saved staff 10+ hours/week, increased bookings by 30%</p>
+                </div>
+            </div>
+            <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+               class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg w-full text-center">
+                <i class="fas fa-phone mr-2"></i>Discuss Similar Project
+            </a>
+        </div>
+    </div>
+
+    <div id="project2" class="modal">
+        <div class="glass-card rounded-2xl p-8 max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold gradient-text">Real Estate Inbound Voice Agent</h3>
+                <button onclick="closeModal('project2')" class="text-2xl hover:text-electric-blue transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-300">Built an intelligent voice agent for a real estate agency to handle property inquiries, schedule showings, and qualify potential buyers automatically.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge px-3 py-1 rounded-full">Vapi</span>
+                    <span class="skill-badge px-3 py-1 rounded-full">n8n</span>
+                </div>
+                <div class="bg-green-900/30 border border-green-500 rounded-lg p-4">
+                    <p class="text-green-300 font-semibold">Results: Captured 40% more leads, reduced response time to under 2 minutes</p>
+                </div>
+            </div>
+            <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+               class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg w-full text-center">
+                <i class="fas fa-phone mr-2"></i>Book Strategy Call
+            </a>
+        </div>
+    </div>
+
+    <div id="project3" class="modal">
+        <div class="glass-card rounded-2xl p-8 max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold gradient-text">Appointment Reminder Agent</h3>
+                <button onclick="closeModal('project3')" class="text-2xl hover:text-electric-blue transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-300">Created an automated appointment reminder system that calls patients 24-48 hours before their scheduled appointments, reducing no-shows significantly.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge px-3 py-1 rounded-full">Retell AI</span>
+                    <span class="skill-badge px-3 py-1 rounded-full">Make.com</span>
+                </div>
+                <div class="bg-green-900/30 border border-green-500 rounded-lg p-4">
+                    <p class="text-green-300 font-semibold">Results: Reduced no-shows by 65%, improved patient satisfaction</p>
+                </div>
+            </div>
+            <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+               class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg w-full text-center">
+                <i class="fas fa-phone mr-2"></i>Get Started
+            </a>
+        </div>
+    </div>
+
+    <div id="project4" class="modal">
+        <div class="glass-card rounded-2xl p-8 max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold gradient-text">Lead Qualification & Scoring System</h3>
+                <button onclick="closeModal('project4')" class="text-2xl hover:text-electric-blue transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-300">Developed an AI-powered lead qualification system that automatically scores and categorizes incoming leads based on multiple criteria using advanced AI models.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge px-3 py-1 rounded-full">n8n</span>
+                    <span class="skill-badge px-3 py-1 rounded-full">Google Sheets</span>
+                    <span class="skill-badge px-3 py-1 rounded-full">Gemini AI</span>
+                </div>
+                <div class="bg-green-900/30 border border-green-500 rounded-lg p-4">
+                    <p class="text-green-300 font-semibold">Results: Improved lead conversion by 45%, saved 8 hours/week of manual work</p>
+                </div>
+            </div>
+            <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+               class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg w-full text-center">
+                <i class="fas fa-phone mr-2"></i>Learn More
+            </a>
+        </div>
+    </div>
+
+    <div id="project5" class="modal">
+        <div class="glass-card rounded-2xl p-8 max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold gradient-text">WhatsApp Lead Engagement Bot</h3>
+                <button onclick="closeModal('project5')" class="text-2xl hover:text-electric-blue transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-300">Built an intelligent WhatsApp chatbot that engages with leads, answers frequently asked questions, and automatically schedules follow-ups based on user responses.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge px-3 py-1 rounded-full">WhatsApp Cloud API</span>
+                    <span class="skill-badge px-3 py-1 rounded-full">Google Sheets</span>
+                </div>
+                <div class="bg-green-900/30 border border-green-500 rounded-lg p-4">
+                    <p class="text-green-300 font-semibold">Results: Increased engagement rate by 70%, automated 90% of initial responses</p>
+                </div>
+            </div>
+            <a href="https://cal.com/maneeshv/book-a-call" target="_blank" 
+               class="booking-btn inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg w-full text-center">
+                <i class="fas fa-phone mr-2"></i>Explore Options
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Generate stars for background
+        function createStars() {
+            const background = document.getElementById('space-bg');
+            const numberOfStars = 200;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                background.appendChild(star);
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Parallax effect for background elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelectorAll('.parallax');
+            const speed = 0.5;
+
+            parallax.forEach(element => {
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Modal functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Initialize stars on page load
+        document.addEventListener('DOMContentLoaded', createStars);
+
+        // Add scroll reveal effect
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll reveal
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.glass-card, .project-card');
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Add smooth scroll behavior to booking buttons
+        document.querySelectorAll('.booking-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Add a small delay for visual feedback
+                btn.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    btn.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // TODO: Implement business logic, API calls, or state management for production use
+        // TODO: Add form validation and error handling
+        // TODO: Implement analytics tracking for user interactions
+        // TODO: Add loading states for booking button clicks
+        // TODO: Implement proper SEO metadata and structured data
+    </script>
+</body>
+</html>
