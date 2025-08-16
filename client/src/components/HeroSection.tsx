@@ -38,7 +38,7 @@ export default function HeroSection() {
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               >
                 <img
-                  src="@assets/Profesional Image_1755347314361.png"
+                  src="https://i.postimg.cc/hjvkyT2d/Profesional-Image.png"
                   alt="Maneesh V - AI Automation Developer"
                   className="w-full h-full object-cover"
                   data-testid="profile-image"
