@@ -1,0 +1,118 @@
+Take this image as profile photo
+
+Design a modern, minimalistic portfolio website for Maneesh V, an AI Automation Developer specializing in voice agents and workflow automation systems for service businesses using react. The site should have a light theme with clean layouts, professional typography, and tech-inspired accent colors (blue/green). The overall look must be simple, professional, and easy to navigate, with a strong focus on projects and results. Include space for a profile picture on the homepage.
+
+Website Structure & Content
+
+Home
+
+Hero section with name ("Maneesh V"), role ("AI Automation Developer"), and a short tagline like “Building AI voice agents and automation systems for service businesses.”
+
+Profile picture prominently displayed.
+
+Call-to-action button linking to Cal.com booking page (“Book a Call”).
+
+About
+
+Short bio: Maneesh V is an AI automation developer specializing in creating production-ready solutions that automate lead capture, qualification, follow-ups, and appointment booking. Skilled in Retell, Vapi, n8n, Make.com, and Cal.com, he helps service businesses like dental clinics, real estate agencies, and local providers replace manual front-desk work with scalable AI systems.
+
+Education: Pursuing B.E. in Artificial Intelligence & Machine Learning at Visvesvarayya University, graduating in 2026.
+
+Experience
+
+Title: AI Automation Developer (Freelance), 2024 – Present
+
+Description of roles and work with businesses/agencies.
+
+Highlighted experiences:
+
+Appointment Reminder Agent (Retell AI + Make.com)
+
+Dental Clinic Voice Receptionist (Retell AI + Cal.com + Make.com)
+
+Real Estate Inbound Voice Agent (Vapi + n8n)
+
+Lead Qualification & Scoring System (n8n + Sheets + Gemini)
+
+WhatsApp Chatbot for Lead Engagement
+
+Email & Twitter automations
+
+Skills & Expertise
+
+Voice AI Agents (Retell, Vapi)
+
+Workflow Automation (n8n, Make.com)
+
+Scheduling & Booking Systems (Cal.com, Google Calendar)
+
+CRM & Lead Management (Sheets/CRM integrations, lead scoring)
+
+WhatsApp & SMS Bots
+
+Email & Social Media Automations
+
+API Integrations (webhooks, REST APIs)
+
+Services
+
+Voice AI Agents – inbound/outbound receptionists for calls
+
+Appointment Booking & Scheduling Automations
+
+Lead Capture, Qualification & Follow-Up Systems
+
+CRM/Sheets Integrations for lead tracking
+
+WhatsApp, SMS & Email Automation Workflows
+
+Portfolio (Notable Projects)
+
+Dental Clinic Voice Receptionist – Retell AI + Cal.com + Make.com
+
+Real Estate Inbound Voice Agent – Vapi + n8n
+
+Appointment Reminder Agent – Retell AI + Make.com
+
+Lead Qualification & Scoring Workflow – n8n + Sheets + Gemini/OpenAI
+
+WhatsApp Chatbot for Lead Engagement – WhatsApp Cloud API + Sheets
+
+Each project should have a short description, tool stack used, and outcome (e.g., “Saved staff 10+ hours/week, increased bookings”).
+
+Contact
+
+Email: neeshuvaninagara@gmail.com
+
+Phone: +91 6238602144
+
+LinkedIn: linkedin.com/in/maneesh-kulal-9728ab372
+
+Call-to-action: “Book a Call” button linking to cal.com/maneeshv/book-a-call.
+
+Design Elements
+
+Minimalistic, professional design with ample white space.
+
+Light theme with blue/green accents for buttons, highlights, and icons.
+
+Clean sans-serif typography (e.g., Inter, Poppins, or Roboto).
+
+Use icons/graphics representing AI, automation, and communication.
+
+Grid-based project showcase for clarity and visual appeal.
+
+Smooth transitions/animations to give a polished, modern feel.
+
+Special Requirements
+
+Emphasize the Cal.com booking link across the site.
+
+Keep navigation simple (Home, About, Experience, Skills, Services, Portfolio, Contact).
+
+Prioritize projects and services as the main showcase areas.
+
+Profile picture on homepage for personalization.
+Enhance my hero section using a modern UI using images and animations
+Use framer motion to add cool animation.
+When click any project ,give more information
